@@ -18,7 +18,7 @@ as_plugin      | Markiert dieses Item als AutoBlind Objekt-Item
 Zusätzlich können die folgenden optionalen Attribute angegeben werden:
 
     [myFirstAutoBlindControlledObject]
-        (...)
+        <...>
         name = Ein nettes Beispiel
         as_startup_delay = 10
         as_laststate_item_id = raum1.raffstore.auto_laststate_id
@@ -50,7 +50,7 @@ Sofern verwendet, sollten die Items, die für `as_laststate_item_id` und `as_las
 Die Ermittlung des aktuellen Status wird jedes mal durchgeführt, wenn ein Wert für das Objekt-Item geschrieben wird. Somit können die Standardmöglichkeiten von smarthome.py wie `cycle`, `crontab` und `eval_trigger` verwendet werden, um die Neuermittlung des aktuellen Status auszulösen. 
 
     [myFirstAutoBlindControlledObject]
-        (...)
+        <...>
         cycle = 300
         crontab = 0 5 * * | 0 6 * * 
         eval_trigger = raum1.licht.decke | raum1.licht.wand
@@ -77,7 +77,7 @@ __Es ist nicht empfehlenswert das AutoBlind Plugin für sicherheitsrelevante Zus
 Die automatische Steuerung kann über ein Item gesperrt werden.
 
     [myFirstAutoBlindControlledObject]
-        (...)
+        <...>
         as_lock_item = raum1.raffstore.auto_lock
 
 Name                  | Beschreibung | Was passiert wenn das Attribut nicht angegeben ist?
@@ -103,7 +103,7 @@ Wenn das Item auf "True" gesetzt wird, ist die automatische Steuerung deaktivier
 Die automatische Steuerung kann für eine gewisse Zeit unterbrochen werden, wenn manuelle Aktionen erkannt werden. Es gibt einige Attribute, die diese Funktionalität steuern:
 
     [myFirstAutoBlindControlledObject]
-        (...)
+        <...>
         as_suspend_item = raum1.raffstore.auto_suspend
         as_suspend_time = 10
         as_suspend_watch = watch.item.eins | watch.item.zwei
