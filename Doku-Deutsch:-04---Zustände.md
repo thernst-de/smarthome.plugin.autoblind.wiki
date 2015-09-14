@@ -11,7 +11,7 @@ Jede Bedingungsgruppe wird durch ein Item ("Bedingungsgruppen-Item") unterhalb d
 - Wenn die Id des Items "enter" ist oder mit "enter_" beginnt handelt es sich um eine Einstiegsbedingungsgruppe. 
 - Wenn die Id des Bedingungsgruppen-Items "leave" ist oder mit "leave_" beginnt, handelt es sich um eine Ausstiegsbedingungsgruppe.
 
-Eine Bedingungsgruppe kann beliebig viele Bedingungen umfassen. Bedingungen werden als Attribute im Bedingungsgruppen-Item definiert.
+Eine Bedingungsgruppe kann beliebig viele Bedingungen umfassen. Bedingungen werden als Attribute im Bedingungsgruppen-Item definiert. Details zu den Bedingungen werden unter [Doku Deutsch: 05 Bedingungen](https://github.com/i-am-offline/smarthome.plugin.autoblind/wiki/Doku-Deutsch:-05---Bedingungen) erläutert.
 
 Die folgenden Regeln kommen zur Anwendung:
 - Zustände und Bedingungsgruppen werden in der Reihenfolge geprüft, in der sie in der Konfigurationsdatei definiert sind.
@@ -23,7 +23,6 @@ Die folgenden Regeln kommen zur Anwendung:
 
 ###Aktionen###
 Jeder Zustand kann eine beliebige Anzahl an Aktionen definieren. Sobald ein Zustand aktueller Zustand wird werden alle Aktionen des Zustands ausgeführt. Wenn der Zustand bei weiteren Neuberechnungen des aktuellen Zustand aktuell bleibt, werden die Aktionen unter bestimmten Bedingungen erneut ausgeführt.
-Aktionen werden durch die Attribute `as_set_<Aktionsname>`, `as_trigger_<Aktionsname>` oder `as_run_<Aktionsname>` im Zustands-Item definiert.
 
 ###Items###
 Bedingungen und Aktionen beziehen sich überlicherweise auf Items. Diese Items müssen auf Ebene des Objekt-Items über das Attribut `as_item_<Bedingungsname/Aktionsname>` bekannt gemacht werden.
