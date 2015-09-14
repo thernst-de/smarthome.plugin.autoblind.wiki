@@ -22,7 +22,7 @@ Die folgenden Regeln kommen zur Anwendung:
 
 
 ###Aktionen###
-Jeder Zustand kann eine beliebige Anzahl an Aktionen definieren. Sobald ein Zustand aktueller Zustand wird werden alle Aktionen des Zustands ausgeführt. Wenn der Zustand bei weiteren Neuberechnungen des aktuellen Zustand aktuell bleibt, werden die Aktionen unter bestimmten Bedingungen erneut ausgeführt.
+Jeder Zustand kann eine beliebige Anzahl an Aktionen definieren. Sobald ein Zustand aktueller Zustand wird werden alle Aktionen des Zustands ausgeführt. Wenn der Zustand bei weiteren Neuberechnungen des aktuellen Zustand aktuell bleibt, werden die Aktionen unter bestimmten Bedingungen erneut ausgeführt. Details zu den Aktionen werden unter [Doku Deutsch: 06 Aktionen](https://github.com/i-am-offline/smarthome.plugin.autoblind/wiki/Doku-Deutsch:-06---Aktionen) erläutert.
 
 ###Items###
 Bedingungen und Aktionen beziehen sich überlicherweise auf Items. Diese Items müssen auf Ebene des Objekt-Items über das Attribut `as_item_<Bedingungsname/Aktionsname>` bekannt gemacht werden.
