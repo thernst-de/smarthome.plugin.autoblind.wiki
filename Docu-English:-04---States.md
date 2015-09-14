@@ -10,7 +10,7 @@ Every condition set is represented by a subitem ("condition set item") of the st
 - If the id is "enter" or starts with "enter_", it is an enter condition set. 
 - The id of a leave condition set is always "leave" or starts with "leave_".
 
-An condition set can contain an arbitrary number if conditions. Conditions are represented as attributes if the condition set item. Details on conditions are explained in section [Docu English: 05 Conditions]().
+An condition set can contain an arbitrary number if conditions. Conditions are represented as attributes if the condition set item. Details on conditions are explained in section [Docu English: 05 Conditions](https://github.com/i-am-offline/smarthome.plugin.autoblind/wiki/Docu-English:-05---Conditions).
 
 The following rules apply:
 - States and conditions are checked in the order they are defined in the configuration file.
@@ -21,7 +21,7 @@ The following rules apply:
 
 ###Actions###
 Every state can have an arbitray number of actions defined. Once the state becomes current, all actions are performed. If an state stays current in further checks, the actions are reperformed under several conditions. 
-Details on actions are explained in section [Docu English: 06 Actions]().
+Details on actions are explained in section [Docu English: 06 Actions](https://github.com/i-am-offline/smarthome.plugin.autoblind/wiki/Docu-English:-06---Actions).
 
 ###Items###
 Conditions and actions usually relate to items. These items have to be defined in the object item as `as_item_(condition_name/action_name)`
