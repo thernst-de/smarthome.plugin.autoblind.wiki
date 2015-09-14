@@ -42,7 +42,7 @@ eingebunden werden. Die Vorgabezustand-Items können geschachtelt werden, dass h
                 as_set_lamella = 100
                                  
     [myFirstAutoBlindControlledObject]
-            (...)
+            <...>
             as_item_height = raum1.raffstore.height
             as_item_lamella = raum1.raffstore.lamella
             [[night]]
