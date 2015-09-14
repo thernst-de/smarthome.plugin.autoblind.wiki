@@ -4,7 +4,7 @@ Jede Bedingung erfordert drei Dinge:
 * Grenzwerte um zu prüfen, ob die Bedingung erfüllt ist
 * Eine Möglichkeit den aktuellen Wert zu ermitteln, gegen den die Grenzwerte geprüft werden
 
-Der Name der Bedingung ist beliebig und wird lediglich zur Benennung der Attribute verwendet. Die Namen aller Attribute, die zu einer Bedingung gehören, folgen dem Muster `as_<funktion>_<Bedingungsname>`. Es gibt verschiedene "besondere" Bedingungsnamen, die später erläutert werden.
+Der Name der Bedingung ist beliebig und wird lediglich zur Benennung der Attribute verwendet. Die Namen aller Attribute, die zu einer Bedingung gehören, folgen dem Muster `as_<Funktion>_<Bedingungsname>`. Es gibt verschiedene "besondere" Bedingungsnamen, die später erläutert werden.
 
 Die Grenzwerte einer Bedingung werden in den Bedingungsgruppen definiert. Die folgenden Grenzwerte sind möglich:
 
