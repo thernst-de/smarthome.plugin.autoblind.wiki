@@ -1,5 +1,5 @@
 # Willkommen beim smarthome.plugin.autoblind wiki!#
-[Zur deutschen Einstiegsseite](https://github.com/i-am-offline/smarthome.plugin.autoblind/wiki/Home-English)
+[Go to english home page](https://github.com/i-am-offline/smarthome.plugin.autoblind/wiki/Home-English)
 
 Im Moment hat dieses Wiki noch nicht viele Inhalte, bei jedesmal wenn ich Dinge von allgemeinem Interesse finde, werde ich Sie hier posten. Vielleicht hast du auch etwas interessantes? Gerne kannst du Sie in diesem Wiki posten, gerne auch auf deutsch.
 
