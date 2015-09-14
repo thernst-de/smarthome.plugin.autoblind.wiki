@@ -1,7 +1,7 @@
 ##Vorgabezustände verwenden##
 Es ist möglich Vorgabezustände in der Konfiguration zu definieren und diese später für konkrete Objekte anzuwenden. Dabei können im konkreten Zustand auch Einstellungen des Vorgabezustands überschrieben werden.
 
-Vorgabezustände werden als Item an beliebiger Stelle innerhalb der Item-Struktur definiert. Es ist sinnvoll, die Vorgabezustände unter eingem gemeinsamen Item zusammenzufassen. Innerhalb der Vorgabezustand-Items stehen die gleichen Möglichkeiten wie in normalen Zustands-Items zur Verfügung. Es ist jedoch zu beachten, dass das dem Vorgabezustands-Item übergeordnete Item kein Objekt-Item ist. Das dem Vorgabezustands-Item übergeordnete Item darf daher weder das Attribut `as_plugin = active` haben, noch können dort über `as_item<Bedingungsname|Aktionsname>` Items angegeben werden.
+Vorgabezustände werden als Item an beliebiger Stelle innerhalb der Item-Struktur definiert. Es ist sinnvoll, die Vorgabezustände unter eingem gemeinsamen Item zusammenzufassen. Innerhalb der Vorgabezustand-Items stehen die gleichen Möglichkeiten wie in normalen Zustands-Items zur Verfügung. Das dem Vorgabezustands-Item übergeordnete Item darf nicht das Attribut `as_plugin = active` haben. Im Item über dem Vorgabezustands-Item können jedoch Items über `as_item_<Bedingungsname|Aktionsname>` angegeben werden. Diese stehen in den Vorgabezuständen und in den von den Vorgabezuständen abgeleiteten Zuständen zur Verfügung und müssen so nicht jedes mal neu definiert werden.
 
 Im konkreten Zustands-Item kann das Vorgabezustand-Item über das Attribut
 
