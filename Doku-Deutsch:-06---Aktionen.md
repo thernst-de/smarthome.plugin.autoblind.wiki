@@ -26,7 +26,7 @@ Die Funktion, die ausgeführt werden soll, wird im Zustands-Item über das Attri
 
 ###Auslösen einer Logikausführung###
 Um mit einer Aktion das Ausführen einer Logik auszulösen muss der Name der Logik über das Attribut `as_trigger_<Aktionsname>`angegeben werden.
-Um beim Auslösen einen Wert an die Logik zu übergeben, kann dieser Wert im Attribut über die Angabe von ':<Wert>' hinter dem Logiknamen angegeben werden.
+Um beim Auslösen einen Wert an die Logik zu übergeben, kann dieser Wert im Attribut über die Angabe von `:<Wert>` hinter dem Logiknamen angegeben werden.
 
 ###Vordefinierte Funktionen für Aktionen###
 Das AutoBlind Plugin stellt verschiedene vordefinierte Funktionen zur Verfügung die einfach für `as_set_<Aktionsname>` und `as_run_<Aktionsname>` Aktionen verwenden können. Diese Funktionen sind in einer Klasse enthalten, die bei Bedarf für das Ausführen der Aktion instanziiert wird. Die folgenden Funktionen können verwendet werden:
