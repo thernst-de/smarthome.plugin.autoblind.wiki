@@ -72,3 +72,56 @@ Es ist auch möglich andere Wege zu verwenden, um den Wert des Objekt-Items zu s
 
 __Wichtig:__
 __Es ist nicht empfehlenswert das AutoBlind Plugin für sicherheitsrelevante Zustände, wie zum Beispiel das Hochfahren von Jalousien bei zu viel Wind, zu verwenden. Sicherheitsrelevante Funktionen müssen so einfach wie möglich aufgebaut sein. Es wird daher dringend dazu geraten, solche Funktionen unabhängig von smarthome.py und dem AutoBlind Plugin zu realisieren. Für das Hochfahren von Jalousien bei Windalarm beispielsweise sollte die Sperrfunktionalität verwendet werden, über die alle aktuellen Jalousieaktoren verfügen!__
+
+###Sperren der automatischen Steuerung###
+Die automatische Steuerung kann über ein Item gesperrt werden.
+
+    [myFirstAutoBlindControlledObject]
+        (...)
+        as_lock_item = raum1.raffstore.auto_lock
+
+Name                  | Beschreibung | Was passiert wenn das Attribut nicht angegeben ist?
+--------------------- | ------------ | -------------------------------------
+as_lock_item          | Id des Items, das verwendet wird um die automatische Steuerung des Objekts zu sperren. | Die automatische Steuerung des Objekts ist immer entsperrt.
+
+Das Item für `as_lock_item` sollte wie folgt definiert sein (hier mit KNX Gruppenadressen):
+                
+    [raum1]
+        [[raffstore]]
+            [[[auto_lock]]]
+                type = bool
+                knx_dpt = 1
+                knx_send = 1/1/7
+                knx_status = 1/1/8
+                knx_listen = 1/1/7 | 1/0/7
+                visu_acl = rw
+                cache = on
+             
+Wenn das Item auf "True" gesetzt wird, ist die automatische Steuerung deaktiviert. Wenn das Item auf "False" gesetzt wird, wird direkt eine Neuberechnung des aktuellen Status angestoßen. Dannach erfolgt die Neuberechnung des aktuellen Status wieder so, wie im Objekt-Item festgelegt.
+
+###Unterbrechen der automatischen Steuerung nach manuellen Aktionen###
+Die automatische Steuerung kann für eine gewisse Zeit unterbrochen werden, wenn manuelle Aktionen erkannt werden. Es gibt einige Attribute, die diese Funktionalität steuern:
+
+    [myFirstAutoBlindControlledObject]
+        (...)
+        as_suspend_item = raum1.raffstore.auto_suspend
+        as_suspend_time = 10
+        as_suspend_watch = watch.item.eins | watch.item.zwei
+                
+Name                  | Beschreibung | Was passiert wenn das Attribut nicht angegeben ist?
+--------------------- | ------------ | -------------------------------------
+as_suspend_item       | Id des Items, das die Unterbrechung der automatischen Steuerung anzeigt. | Es gibt keine Möglichkeit zu erkennen, ob die automatische Steuerung unterbrochen ist.
+as_suspend_time       | Zeit in Sekunden für die die automatische Steuerung unterbrochen wird, nachdem eine manuelle Aktion erkannt wurde. | Die Dauer der Unterbrechung wird von der Plugin Konfigurationsvariable `suspend_time_default` genommen. Wenn diese Konfigurationsvariable nicht angegeben ist, beträgt die Dauer der Unterbrechung 3600 Sekunden (1 Stunde)
+as_suspend_watch      | Liste der Items, die überwacht werden. Jede Änderung an einem dieser Items wird als manuelle Änderung gewertet und löst die Unterbrechung der automatischen Steuerung aus. | Das Unterbrechen der automatischen Steuerung bei manuellen Aktionen ist inaktiv.
+
+Das Item für `as_suspend_item` sollte wie folgt definiert sein: (hier mit KNX Gruppenadressen:):
+                
+    [raum1]
+        [[raffstore]]
+            [[[auto_suspend]]]
+                type = bool
+                knx_dpt = 1
+                knx_send = 1/1/9
+                visu_acl = r          
+
+Um die Unterbrechung zu beenden, kann die Sperrfunktionalität verwendet werden. Jede Änderung am über `as_lock_item `definierten Sperr-Item beendet die Unterbrechung der automatischen Steuerung. Die automatische Steuerung verhält sich daraufhin wie vom Sperr-Item festgelegt.
