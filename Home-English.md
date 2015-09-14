@@ -12,7 +12,7 @@ Please note: Parts of this wiki are in german.
 
 [03 - Configuration of objects](https://github.com/i-am-offline/smarthome.plugin.autoblind/wiki/Docu-English:-03---Configuration-of-objects)
 
-[04 - States](hhttps://github.com/i-am-offline/smarthome.plugin.autoblind/wiki/Docu-English:-04---States)
+[04 - States](https://github.com/i-am-offline/smarthome.plugin.autoblind/wiki/Docu-English:-04---States)
 
 [05 - Conditions](https://github.com/i-am-offline/smarthome.plugin.autoblind/wiki/Docu-English:-05---Conditions)
 
