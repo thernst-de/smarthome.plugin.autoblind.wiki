@@ -72,6 +72,6 @@ month | Month | 1 = January, ..., 12 = December
 sun_azimut |Sun position (horizontal angle) |Azimut is the compass direction in which the sun is, seen from one's current position. The azumut is calculated by smarthome.py based on current time and position. See [Smarthome.py documentation](http://mknx.github.io/smarthome/logic.html#sh-sun) for requirements. Example values: 0 → Sun exactly in the North, 90 → Sun exactly in the East, 180 → Sun exactly in the South, 270 → Sun exactly in the West
 sun_altitude | Sun position (vertical angle) | Altitude is the angle in which the sun is above the horizon. The altitude is calculated by smarthome.py based on current time and position. See [Smarthome.py documentation](http://mknx.github.io/smarthome/logic.html#sh-sun) for requirements. Example values: negative → Sun below horizon, 0 → Sunrise/Sunset, 90 → Sun exactly in zenith (occurs only in equatorial areas)
 age | Time since last change of state (seconds) | The age is being calculated via the last change of the item given with attribute `as_laststate_item_id`.
-delay | Time since enter conditions of state are not matched (seconds) |
+delay | Time since enter conditions of state are not matched (seconds) | Time will be reset if an enter condition set of the state is fulfilled.
 random | Radom number between 0 and 100 | If you want to do something randomly with a probability of 60%, e.g. use condition `max_random = 60` 
 laststate | Id of the state item of the previous state | Important: the full item path is required here!
