@@ -6,18 +6,18 @@ At the moment this wiki does not have much content, but everytime I find somethi
 Please note: Parts of this wiki are in german.
 
 ##Documentation in English##
-[01 - Zweck, Installation](https://github.com/i-am-offline/smarthome.plugin.autoblind/wiki/Doku-Deutsch:-01---Zweck,-Installation)
+[01 - Functionality, Installation](https://github.com/i-am-offline/smarthome.plugin.autoblind/wiki/Docu-English:-01---Functionality,-Installation)
 
-[02 - Plugin Konfiguration](https://github.com/i-am-offline/smarthome.plugin.autoblind/wiki/Doku-Deutsch:-02---Plugin-Konfiguration)
+[02 - Plugin Configuration](https://github.com/i-am-offline/smarthome.plugin.autoblind/wiki/Docu-English:-02---Plugin-Configuration)
 
-[03 - Konfiguration der Objekte](https://github.com/i-am-offline/smarthome.plugin.autoblind/wiki/Doku-Deutsch:-03---Konfiguration-der-Objekte)
+[03 - Configuration of objects](https://github.com/i-am-offline/smarthome.plugin.autoblind/wiki/Docu-English:-03---Configuration-of-objects)
 
-[04 - Zustände](https://github.com/i-am-offline/smarthome.plugin.autoblind/wiki/Doku-Deutsch:-04---Zust%C3%A4nde)
+[04 - States](hhttps://github.com/i-am-offline/smarthome.plugin.autoblind/wiki/Docu-English:-04---States)
 
-[05 - Bedingungen](https://github.com/i-am-offline/smarthome.plugin.autoblind/wiki/Doku-Deutsch:-05---Bedingungen)
+[05 - Conditions](https://github.com/i-am-offline/smarthome.plugin.autoblind/wiki/Docu-English:-05---Conditions)
 
-[06 - Aktionen](https://github.com/i-am-offline/smarthome.plugin.autoblind/wiki/Doku-Deutsch:-06---Aktionen)
+[06 - Actions](https://github.com/i-am-offline/smarthome.plugin.autoblind/wiki/Docu-English:-06---Actions)
 
-[07 - Vorgabewerte verwenden](https://github.com/i-am-offline/smarthome.plugin.autoblind/wiki/Doku-Deutsch:-07---Vorgabewerte-verwenden)
+[07 - Using default states](https://github.com/i-am-offline/smarthome.plugin.autoblind/wiki/Docu-English:-07---Using-default-states)
 
-[08 - Vollständiges Beispiel](https://github.com/i-am-offline/smarthome.plugin.autoblind/wiki/Doku-Deutsch:-08---Vollst%C3%A4ndiges-Beispiel)
+[08 - Full example](https://github.com/i-am-offline/smarthome.plugin.autoblind/wiki/Docu-English:-08---Full-example)
