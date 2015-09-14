@@ -50,23 +50,23 @@ Führt das Shell-Kommando `command` aus
 ###Bespiel###
 
     [myFirstAutoBlindControlledObject]
-            (...)
+            <...>
             as_item_height = raum1.raffstore.height
             as_mindelta_height = 10
             as_item_lamella = room1.raffstore.lamella
             as_mindelta_lamella = 5
             [[twilight]]
-                (...)
+                <...>
                 as_set_height = value:100
                 as_set_lamella = value:25
             [[night]]
-                (...)
+                <...>
                 as_set_height = value:100
                 as_set_lamella = value:0
             [[suntracking]]
-                (...)
+                <...>
                 as_set_height = value:100
                 as_set_lamella = eval:autoblind_eval.sun_tracking()
             [[logic]]
-                (...)
+                <...>
                 as_trigger_logic1 = myLogic:42
