@@ -1,6 +1,6 @@
-##Configuration##
+##Konfiguration##
  
-###plugin.conf###
+###Eintrag in plugin.conf###
 Um das AutoBlind Plugin zu verwenden müssen die folgenden Zeilen in die plugin.conf Datei der smarthome.py Installation eingetragen werden.
 
     [autoblind]
@@ -26,7 +26,7 @@ log_level             | Erweiterte Protokollierung: Loglevel (0: aus, 1: Info, 2
 log_directory         | Erweiterte Protokollierung: Verzeichnis für die Protokolldateien (Verzeichnis muss existieren!)
 log_maxage            | Erweiterte Protokollierung: Anzahl der Tage, nach der die Dateien im Verzeichnis `log_directory` wieder gelöscht werden sollen.
 
-##Erweiterte Protokollierung##
+###Erweiterte Protokollierung###
 Die Suche nach Problemen mit den Bedingungssets des AutoBlind Plugins mit Hilfe des normalen smarthome.py Protokolls ist problematisch, da dort im Info/Debug-Modusl viele andere Meldungen in das Log geschrieben werden. Daher wurde im Plugin eine erweiterte Protokollierung integriert.
 
 Die erweiterte Protokollierung schreibt eine separate Protokolldatei pro Tag und Objekt. Dies ist besonders nützlich wenn der/die Mitbewohner(in) Freitags Abends beiläufig erwähnen, dass "die Jalousien im Kinderzimmer am Montag irgendwie seltsam gefahren sind".  Sofern die erweiterte Protokollierung aktiv ist, kann man nun in der Protokolldatei des Kinderzimmers von Montag schauen wie (log_level "Info") und warum (log_level "Debug") die Jalousien angesteuert wurden.
