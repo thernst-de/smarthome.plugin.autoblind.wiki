@@ -10,3 +10,7 @@
 [05 - Bedingungen](https://github.com/i-am-offline/smarthome.plugin.autoblind/wiki/Doku-Deutsch:-05---Bedingungen)
 
 [06 - Aktionen](https://github.com/i-am-offline/smarthome.plugin.autoblind/wiki/Doku-Deutsch:-06---Aktionen)
+
+[07 - Vorgabewerte verwenden](https://github.com/i-am-offline/smarthome.plugin.autoblind/wiki/Doku-Deutsch:-07---Vorgabewerte-verwenden)
+
+[08 - Vollständiges Beispiel]()
