@@ -32,7 +32,7 @@ Um einen statischen Wert anzugeben muss das Attribut einfach auf '<Wert>' oder a
 ###Beispiel###
 
     [myFirstAutoBlindControlledObject]
-            (...)
+            <...>
             as_item_height = raum1.raffstore.height
             as_item_lamella = raum1.raffstore.lamella
             as_item_brightness = my.wetherstation.brightness
@@ -75,7 +75,7 @@ Name | Bedeutung | Hinweise
 time | Aktuelle Uhreit | Die Werte für `as_value_time`, `as_min_time` und `as_max_time` müssen im Format "hh:mm" ("<zweistellige Stunde>:<Zweistellige Minute>") angegeben werden. Es wird ein 24 Stunden-Zeitformat verwendet. Beispiele: "08:00" oder "13:37". Um das Ende des Tages anzugeben kann der Wert "24:00" verwendet werden, der für die Prüfungen automatisch zu "23:59:59" konvertiert wird.
 weekday | Wochentag | 0 = Montag, 1 = Dienstag, 2 = Mittwoch, 3 = Donnerstag, 4 = Freitag, 5 = Samstag, 6 = Sonntag
 month | Monat | 1 = Januar, ..., 12 = Dezember
-sun_azimut | Sonnenstand (Horizontalwinkel) | Der Azimut (Horizontalwinkel) ist die Kompasrichtung in der die Sonne steht. Der Azimut wird von smarthome.py auf Basis der aktuellen Zeit sowie der konfigurierten geographischen Position berechnet. Siehe auch [Smarthome.py Dokumentation](http://mknx.github.io/smarthome/logic.html#sh-sun) für Voraussetzungen zur Berechnung der Sonnenposition. Werte: 0 → Sun exactly in the North, 90 → Sun exactly in the East, 180 → Sun exactly in the South, 270 → Sun exactly in the West
+sun_azimut | Sonnenstand (Horizontalwinkel) | Der Azimut (Horizontalwinkel) ist die Kompasrichtung in der die Sonne steht. Der Azimut wird von smarthome.py auf Basis der aktuellen Zeit sowie der konfigurierten geographischen Position berechnet. Siehe auch [Smarthome.py Dokumentation](http://mknx.github.io/smarthome/logic.html#sh-sun) für Voraussetzungen zur Berechnung der Sonnenposition. Beispielwerte: 0 → Sonne exakt im Norden, 90 → Sonne exakt im Osten, 180 → Sonne exakt im Süden, 270 → Sonne exakt im Westen
 sun_altitude | Sonnenstand (Vertikalwinkel) | Die Altitude (Vertikalwikel) ist der Winkel, in dem die Sonne über dem Horizont steht. Die ALtitude wird von smarthome.py auf Basis der aktuellen Zeit sowie der konfigurierten geographischen Position berechnet. Siehe auch [Smarthome.py Dokumentation](http://mknx.github.io/smarthome/logic.html#sh-sun) für Voraussetzungen zur Berechnung der Sonnenposition. Werte: negativ → Sonne unterhalb des Horizonts, 0 → Sonnenaufgang/Sonnenuntergang, 90 → Sonne exakt im Zenith (passiert nur in äquatorialen Bereichen)
 age | Zeit seit der letzten Änderung des Zustands (Sekunden) | Das Alter wird über die letzte Änderung des Items, dass als `as_laststate_item_id` angegeben ist, ermittelt.
 delay | Zeit seit der die Ausstiegsbedingungen des Zustands nicht erfüllt sind (Sekunden) | Die Zeit wird zurückgesetzt, wenn die Einstiegsbedingungen des Zustands erfüllt sind
