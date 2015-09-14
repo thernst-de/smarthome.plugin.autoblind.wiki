@@ -47,7 +47,7 @@ Das AutoBlind Plugin stellt verschiedene vordefinierte Funktionen zur Verfügung
     
 Führt das Shell-Kommando `command` aus
 
-###Bespiel###
+###Beispiel###
 
     [myFirstAutoBlindControlledObject]
             <...>
