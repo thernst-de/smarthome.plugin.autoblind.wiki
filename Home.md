@@ -22,4 +22,4 @@ Im Moment hat dieses Wiki noch nicht viele Inhalte, bei jedesmal wenn ich Dinge 
 
 [07 - Vorgabewerte verwenden](https://github.com/i-am-offline/smarthome.plugin.autoblind/wiki/Doku-Deutsch:-07---Vorgabewerte-verwenden)
 
-[08 - Vollständiges Beispiel]()
+[08 - Vollständiges Beispiel](https://github.com/i-am-offline/smarthome.plugin.autoblind/wiki/Doku-Deutsch:-08---Vollst%C3%A4ndiges-Beispiel)
