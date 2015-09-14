@@ -6,6 +6,7 @@ Sofern ein Name für ein Zustands-Item angegeben ist wird dieser als Wert für d
 Jeder Zustand kann eine beliebige Anzahl von Einstiegs- und Ausstiegsbedingungsgruppen haben. Ein Zustand kann aktueller Zustand werden, wenn eine der Einstiegsbedingungsgruppen vollständig erfüllt ist. Sobald ein Zustand aktueller Zustand ist kann er, sofern er über Ausstiegsbedingungsgruppen verfügt, nur verlassen werden, wenn eine der Ausstiegsbedingungsgruppen vollständig erfüllt ist. 
 Innerhalb jeder Bedingungsgruppe können beliebig viele Bedingungen definiert werden. 
 Zustände ohne Einstiegsbedingungsgruppen können immer aktueller Zustand werden. Zustände ohne Ausstiegsbedingungsgruppen können immer verlassen werden. Dies kann beispielsweise dazu verwendet werden, um einen Defaultzustand zu definieren.
+Details zu den Bedingungsgruppen finden sich im nächsten Abschnitt der Dokumentation.
 
 ###Aktionen###
 Jeder Zustand kann eine beliebige Anzahl an Aktionen definieren. Sobald ein Zustand aktueller Zustand wird werden alle Aktionen des Zustands ausgeführt. Wenn der Zustand bei weiteren Neuberechnungen des aktuellen Zustand aktuell bleibt, werden die Aktionen unter bestimmten Bedingungen erneut ausgeführt.
