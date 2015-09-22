@@ -123,3 +123,7 @@ The item for `as_suspend_item` should be defined as following (here with KNX gro
                 visu_acl = r          
 
 To cancel the suspension, use the locking feature. Any change on the lock-item causes the suspension to be cancelled and the automatic control to behave like set by the lock-item.
+
+###Repeating actions at unchanged state###
+By default actions will be repeated every time when the state is being calculated. It does not matter if the state has been changed during the calculation or not.
+This behavior can be changed via the attribute `as_repeat_actions = false`. If this attribute is set actions will only be performed if the state actually changed.
