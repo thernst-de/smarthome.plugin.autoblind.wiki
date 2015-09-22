@@ -17,6 +17,7 @@ attibute value | function
 value:(static value) | use the given static value
 eval:(function name) | execute the given function and use the result returned by the function as value
 item:(item id) | Use the current value of the given item as value
+byattr:(attribute) | All items will be searched that have an attribute `(attribute)`. This items will be set to the value that is assigned to the attribute. No `as_item_<action_name>` is required here.
 
 It is possible to define a minimum delta for changes. If the difference between the current value of an item and the new value is less than the configured delta, no change will be made. This can be done with attribute `as_mindelta_<action name>` in the object item
 
