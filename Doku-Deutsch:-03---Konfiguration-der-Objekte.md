@@ -125,3 +125,7 @@ Das Item für `as_suspend_item` sollte wie folgt definiert sein: (hier mit KNX G
                 visu_acl = r          
 
 Um die Unterbrechung zu beenden, kann die Sperrfunktionalität verwendet werden. Jede Änderung am über `as_lock_item `definierten Sperr-Item beendet die Unterbrechung der automatischen Steuerung. Die automatische Steuerung verhält sich daraufhin wie vom Sperr-Item festgelegt.
+
+###Wiederholen der Aktionen bei unverändertem Zustand###
+Im Normalfall werden Aktionen jedesmal wiederholt wenn der aktuelle Zustand neu ermittelt wurde. Dies ist unabhängig davon, ob sich der Zustand bei der Neuermittlung geändert hat oder nicht. 
+Dieses Verhalten kann über das Attribut `as_repeat_actions = false`umgestellt werden. Wenn dieses Attribut gesetzt ist, werden Aktionen nur ausgeführt, wenn sich der Zustand tatsächlich geändert hat.
