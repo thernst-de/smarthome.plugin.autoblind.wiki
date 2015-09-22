@@ -16,6 +16,7 @@ Wert des Attributs | Funktion
 value:(statischer Wert) | Statischen Wert verwenden
 eval:(Funktionsname) | Führe die angegebene Funktion aus und verwende das zurückgegebene Ergebnis als Wert
 item:(Item Id) | Verwende den aktuellen Wert des angegebenen Items
+byattr:(Attribut) | Es werden alle Items gesucht, die ein Attribut `(Attribut)` haben. Diese Items werden auf den Wert gesetzt, der dem Attribut jeweils zugewiesen ist
 
 Es ist möglich eine Minimumabweichung für Änderungen zu definieren. Wenn die Differenz zwischen dem aktuellen Wert des Items und dem ermittelten neuen Wert kleiner ist als die festgelegte Minimumabweichung wird keine Änderung vorgenommen. Die Minimumabweichung wird über das Attribut `as_mindelta_<Aktionsname>` auf der Ebene des Objekt-Items festgelegt.
 
