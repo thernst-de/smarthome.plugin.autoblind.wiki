@@ -9,16 +9,9 @@ Im Moment gibt es drei Arten von Aktionen, die ausgeführt werden können:
 ###Item auf einen Wert setzen###
 Das Item, dass verändert werden soll, muss auf Ebene des Objekt-Items über das Attribut `as_item_<Aktionsname>` angegeben werden. Der Wert, den das Item bekommen soll muss auf Ebene des Zustands-Items über das Attribut `as_set_<Aktionsname>` angegeben werden.
 
-Der Wert kann entweder ein statischer Wert, das Ergebnis der Ausführung einer Funktion oder der aktuelle Wert eines anderen Items sein. Ein Prefix vor dem Wert des Attributes legt fest, welche Variante zur Anwendung kommt:
+Das Attribut `as_set_<Aktionsname>` nutzt ebenfalls den [Datentyp AbValue](https://github.com/i-am-offline/smarthome.plugin.autoblind/wiki/Doku-Deutsch:-04---Zust%C3%A4nde#der-datentyp-abvalue). Der Wert, auf den das Item gesezt wird kann dadurch als statischer Wert, als Wert eines Items oder als Ergebnis der Ausführung einer Funktion festgelegt werden.
 
-Wert des Attributs | Funktion
------------------- | ---------
-value:(statischer Wert) | Statischen Wert verwenden
-eval:(Funktionsname) | Führe die angegebene Funktion aus und verwende das zurückgegebene Ergebnis als Wert
-item:(Item Id) | Verwende den aktuellen Wert des angegebenen Items
-byattr:(Attribut) | Es werden alle Items gesucht, die ein Attribut `(Attribut)` haben. Diese Items werden auf den Wert gesetzt, der dem Attribut jeweils zugewiesen ist. Die Angabe von `as_item_<action_name>` ist in diesem Fall nicht erforderlich.
-
-Es ist möglich eine Minimumabweichung für Änderungen zu definieren. Wenn die Differenz zwischen dem aktuellen Wert des Items und dem ermittelten neuen Wert kleiner ist als die festgelegte Minimumabweichung wird keine Änderung vorgenommen. Die Minimumabweichung wird über das Attribut `as_mindelta_<Aktionsname>` auf der Ebene des Objekt-Items festgelegt.
+Es ist möglich eine Minimumabweichung für Änderungen zu definieren. Wenn die Differenz zwischen dem aktuellen Wert des Items und dem ermittelten neuen Wert kleiner ist als die festgelegte Minimumabweichung wird keine Änderung vorgenommen. Die Minimumabweichung wird über das Attribut `as_mindelta_<Aktionsname>` auf der Ebene des Objekt-Items festgelegt. Auch hier wird der [Datentyp AbValue](https://github.com/i-am-offline/smarthome.plugin.autoblind/wiki/Doku-Deutsch:-04---Zust%C3%A4nde#der-datentyp-abvalue) verwendet
 
 ###Ausführen einer Funktion###
 Die Funktion, die ausgeführt werden soll, wird im Zustands-Item über das Attribut `as_run_<Aktionsname>`festgelegt. Die Angabe ist vergleichbar mit dem Ausführen einer Funktion zur Ermittlung des Werts für ein Item, hier wird jedoch kein Item benötigt. Außerdem wird der Rückgabewert der Funktion ignoriert.
