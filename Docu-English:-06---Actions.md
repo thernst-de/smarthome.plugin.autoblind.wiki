@@ -12,8 +12,6 @@ The value for the item has to be defined as attribute in the state item named `a
 
 The attribute `as_set_<action name>` also uses [data type AbValue](https://github.com/i-am-offline/smarthome.plugin.autoblind/wiki/Docu-English:-04---States#data-type-abvalue). The value to which the item will be set can therefore be a static value, the value of an item or the result of evaluating a function.
 
-Es ist möglich eine Minimumabweichung für Änderungen zu definieren. Wenn die Differenz zwischen dem aktuellen Wert des Items und dem ermittelten neuen Wert kleiner ist als die festgelegte Minimumabweichung wird keine Änderung vorgenommen. Die Minimumabweichung wird über das Attribut `as_mindelta_<Aktionsname>` auf der Ebene des Objekt-Items festgelegt. Auch hier wird der [Datentyp AbValue](https://github.com/i-am-offline/smarthome.plugin.autoblind/wiki/Doku-Deutsch:-04---Zust%C3%A4nde#der-datentyp-abvalue) verwendet
-
 It is possible to define a minimum delta for changes. If the difference between the current value of an item and the new value is less than the configured delta, no change will be made. This can be done with attribute `as_mindelta_<action name>` in the object item. Here [data type AbValue](https://github.com/i-am-offline/smarthome.plugin.autoblind/wiki/Docu-English:-04---States#data-type-abvalue) is being used, too.
 
 ###Running a function###
