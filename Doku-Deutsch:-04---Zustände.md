@@ -61,3 +61,13 @@ Attribut `name` | Name des Zustands. Wird in das über `as_laststate_item_name` 
 Untergeordnete Items  `enter`, `enter_todark` und `enter_tolate` | Bedingungsgruppen die erfüllt sein müssen, damit ein Zustand aktueller Zustand werden kann.
 Untergeordnete Items `leave` (oder `leave_<name>`) | Bedingungsgruppen die erfüllt sein müssen, damit ein Zustand verlassen werden kann, wenn er aktueller Zustand ist.
 Attribute `as_set_height` und `as_set_leave` | Neue statische Werte für die Items die über `as_item_height` und `as_item_leave` festgelegt wurden.
+
+###Der Datentyp "AbValue"###
+Für viele Attribute im Bereich der Bedingungen und Aktionen wird die Plugin-eigene Datentyp "AbValue" verwendet. Dieser Datentyp ermöglicht die Angabe von Werten auf drei Arten:
+- Als statischer Wert:  
+`value: [Wert]`
+- Als Wert eines Items:  
+ `item: [Name des Items, dass den Wert enthält]`
+- Als Ergebnis einer Funktionsausführung:  
+ `eval: [Funktion, die den Wert liefert]`
+Attribute, die diesen Datentyp verwenden sind entsprechend gekennzeichnet.
