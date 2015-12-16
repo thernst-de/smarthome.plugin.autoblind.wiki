@@ -10,16 +10,11 @@ Currently there are three types of actions that can be performed:
 The item to be changed has to be defined as attribute in the object item named `as_item_<action name>`.
 The value for the item has to be defined as attribute in the state item named `as_set_<action name>`.
 
-The value can either be a static value, the result of executing a function or the current value of another item. A prefix in the attribute value defines which one is being used:
+The attribute `as_set_<action name>` also uses [data type AbValue](https://github.com/i-am-offline/smarthome.plugin.autoblind/wiki/Docu-English:-04---States#data-type-abvalue). The value to which the item will be set can therefore be a static value, the value of an item or the result of evaluating a function.
 
-attibute value | function
--------------- | ---------
-value:(static value) | use the given static value
-eval:(function name) | execute the given function and use the result returned by the function as value
-item:(item id) | Use the current value of the given item as value
-byattr:(attribute) | All items will be searched that have an attribute `(attribute)`. This items will be set to the value that is assigned to the attribute. No `as_item_<action_name>` is required here.
+Es ist möglich eine Minimumabweichung für Änderungen zu definieren. Wenn die Differenz zwischen dem aktuellen Wert des Items und dem ermittelten neuen Wert kleiner ist als die festgelegte Minimumabweichung wird keine Änderung vorgenommen. Die Minimumabweichung wird über das Attribut `as_mindelta_<Aktionsname>` auf der Ebene des Objekt-Items festgelegt. Auch hier wird der [Datentyp AbValue](https://github.com/i-am-offline/smarthome.plugin.autoblind/wiki/Doku-Deutsch:-04---Zust%C3%A4nde#der-datentyp-abvalue) verwendet
 
-It is possible to define a minimum delta for changes. If the difference between the current value of an item and the new value is less than the configured delta, no change will be made. This can be done with attribute `as_mindelta_<action name>` in the object item
+It is possible to define a minimum delta for changes. If the difference between the current value of an item and the new value is less than the configured delta, no change will be made. This can be done with attribute `as_mindelta_<action name>` in the object item. Here [data type AbValue](https://github.com/i-am-offline/smarthome.plugin.autoblind/wiki/Docu-English:-04---States#data-type-abvalue) is being used, too.
 
 ###Running a function###
 A function to run van be defined as attribute in the state item named `as_run_<actionname>`. This is similar to execute a function to get the value for an item, but it does not need an item and just ignores any return value of the function.
