@@ -64,3 +64,15 @@ Attribute `as_use` | Import settings from a different item. If the current item 
 Child items  `enter` or `enter_(some name)` | Condition sets of which one has to be fulfilled before the state can become current
 Child items `leave` or `leave_(some_name)` | Condition sets of which one has to be fulfilled before the state can be left
 Attributes `as_set_height`and `as_set_leave` | New static values for `as_item_height` and `as_item_leave` 
+
+
+###Data Type "AbValue"###
+For a lot of attributes in conditions and actions, the plugin specific data type "AbValue" is being used.
+This data type allows three ways to specify values:
+- As static value:  
+`value: [Wert]`
+- As value of an item:  
+ `item: [Name des Items, dass den Wert enthält]`
+- As result of evaluating a function:  
+ `eval: [Funktion, die den Wert liefert]`
+Attributes which use this data type are marked accordingly.
