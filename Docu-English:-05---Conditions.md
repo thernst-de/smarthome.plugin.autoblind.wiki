@@ -22,9 +22,9 @@ negate age | `as_agenegate_<condition_name>` | The age condition is negated
 The current value can either be provided by an item or by an eval function. If both are given, the item is used and eval is ignored.
 The name of the item or the eval function are set by specific attributes `as_item_<condition name>` or `as_eval_<condition name>` in the object item. Their name has also to correspond with the condition name. Obviously, age related conditions (`as_agemin_<condition name>`, `as_agemax_>condition name>`, `as_agenegate_<condition_name>`) can only be used when the value is provided by an item.
 
-For `as_min_<Bedingungsname>`, `as_max_<Bedingungsname>` and `as_value_<Bedingungsname>` as well as for `as_agemin_<Bedingungsname>` and `as_agemax_<Bedingungsname>` [data type AbValue](https://github.com/i-am-offline/smarthome.plugin.autoblind/wiki/Docu-English:-04---States#data-type-abvalue) is being used. Values can be specified statically, via an item or as result of a function.
+For `as_min_<condition_name>`, `as_max_<condition_name>` and `as_value_<condition_name>` as well as for `as_agemin_<condition_name>` and `as_agemax_<condition_name>` [data type AbValue](https://github.com/i-am-offline/smarthome.plugin.autoblind/wiki/Docu-English:-04---States#data-type-abvalue) is being used. Values can be specified statically, via an item or as result of a function.
 
-Attributes `as_negate_<Bedingungsname>` und `as_agenegate_<Bedingungsname>` are of data type boolean, valid values are "true", "1", "yes", "on" and accordingly "false", "0", "no", "off".
+Attributes `as_negate_<condition_name>` und `as_agenegate_<condition_name>` are of data type boolean, valid values are "true", "1", "yes", "on" and accordingly "false", "0", "no", "off".
 
 ####Example####
 
