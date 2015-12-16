@@ -13,7 +13,7 @@ Grenzwert | Attribut | Funktion
 Minimum | `as_min_<Bedingungsname>` | Die Bedingung ist erfüllt, wenn der aktuelle Wert großer als das angegebene Minimum ist
 Maximum | `as_max_<Bedingungsname>` | Die Bedingung ist erfüllt, wenn der aktuelle Wert kleiner als das angegebene Maximum ist
 Bestimmter Wert | `as_value_<Bedingungsname>` | Die Bedingung ist erfüllt, wenn der aktuelle Wert gleich dem angegebenen Wert ist
-negate | as_negate_(condition name) | Die gesamte Bedingung (Minimum, Maximum und Wert) wird negiert.
+negate | `as_negate_<Bedingungsname>` | Die gesamte Bedingung (Minimum, Maximum und Wert) wird negiert.
 Mindestalter | `as_agemin_<Bedingungsname>` | Die Bedingung ist erfüllt, wenn das Alter des Items, dass zur Ermittlung des Werts angegeben ist, größer als das angegebene Mindestalter ist.
 Höchstalter | `as_agemax_<Bedingungsname>` | Die Bedingung ist erfüllt, wenn das Alter des Items, dass zur Ermittlung des Werts angegeben ist, kleiner als das angegebene Höchstalter ist.
 Altersbedingung negieren | `as_agenegate_<Bedingungsname>` | Die Altersbedingung (Mindestalter, Höchstalter) wird negiert.
@@ -25,9 +25,9 @@ Die Eval-Funktion, über die der aktuelle Wert abgerufen werden soll, wird auf E
 
 Das sich Altersbedingungen auf das Alter der hinterlegten Items beziehen können `as_agemin_<Bedingungsname>`, `as_agemax_<Bedingungsname>` und `as_agenegate_<Bedingungsname>` nur verwendet werden, wenn der aktuelle Wert über ein Item bereitgestellt wird.
 
-Für `as_min_<Bedingungsname>`, `as_max_<Bedingungsname>` und `as_value_<Bedingungsname>` kann der Grenzwert entweder als statischer Wert, über ein Item oder ebenfalls über eine Eval-Funktion angegeben werden.
+Für `as_min_<Bedingungsname>`, `as_max_<Bedingungsname>` und `as_value_<Bedingungsname>` sowie für `as_agemin_<Bedingungsname>` und `as_agemax_<Bedingungsname>` wird der [Datentyp AbValue](https://github.com/i-am-offline/smarthome.plugin.autoblind/wiki/Doku-Deutsch:-04---Zust%C3%A4nde#der-datentyp-abvalue) verwendet. Werte können dadurch statisch, über ein Item oder als Ergebnis einer Funktion angegeben werden. 
 
-Um einen statischen Wert anzugeben muss das Attribut einfach auf '<Wert>' oder auf 'value:<Wert>' gesetzt werden. Um ein Item zu verwenden wird das Attribut auf 'item:<Item id>' gesetzt. Um eine Eval-Funktion zu verwenden wird das Attribut auf 'eval:<funktion>' gesetzt.
+Die Attribute `as_negate_<Bedingungsname>` und `as_agenegate_<Bedingungsname>` sind vom Datentyp Boolean, zulässige Werte sind "true", "1", "yes", "on" bzw. "false", "0", "no", "off"
 
 ###Beispiel###
 
