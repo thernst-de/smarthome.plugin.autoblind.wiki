@@ -4,18 +4,16 @@
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 
 
-- [Grundsätzliches](#grunds%C3%A4tzliches)
-  - [Funktionalität](#funktionalit%C3%A4t)
+- [Funktionalität](#funktionalit%C3%A4t)
   - [Warnung](#warnung)
 - [Installation](#installation)
   - [Installation als Git-Submodule](#installation-als-git-submodule)
   - [Installation ohne Git](#installation-ohne-git)
-- [Der Datentyp "AbValue"](#der-datentyp-abvalue)
-  - [Beispiele](#beispiele)
-    - [Angabe des Wertes "100":](#angabe-des-wertes-100)
-    - [Übernahme des Werts aus dem Item "test.wert"](#%C3%BCbernahme-des-werts-aus-dem-item-testwert)
-    - [Ausführen einer Funktion und verwenden des Rückgabewerts der Funktion](#ausf%C3%BChren-einer-funktion-und-verwenden-des-r%C3%BCckgabewerts-der-funktion)
-    - [Verwenden einer Variable des Plugins](#verwenden-einer-variable-des-plugins)
+- [Grundsätzliches](#grunds%C3%A4tzliches)
+  - [Der Datentyp "AbValue"](#der-datentyp-abvalue)
+    - [Beispiele](#beispiele)
+  - [Relative Item-Angaben](#relative-item-angaben)
+    - [Beispiele](#beispiele-1)
 - [Konfiguration des Plugins](#konfiguration-des-plugins)
   - [Eintrag in plugin.conf](#eintrag-in-pluginconf)
   - [Erweiterte Protokollierung](#erweiterte-protokollierung)
@@ -59,7 +57,7 @@
   - [Verzögertes Ausführen einer Aktion](#verz%C3%B6gertes-ausf%C3%BChren-einer-aktion)
   - [Beispiel](#beispiel-2)
 - [Vorgabezustände verwenden](#vorgabezust%C3%A4nde-verwenden)
-    - [Beispiel](#beispiel-3)
+  - [Beispiel](#beispiel-3)
 - [Vordefinierte Funktionen](#vordefinierte-funktionen)
   - [Winkel zum Nachführen der Jalousielamellen auf Basis des Sonnenstands berechnen](#winkel-zum-nachf%C3%BChren-der-jalousielamellen-auf-basis-des-sonnenstands-berechnen)
   - [Zufallszahl](#zufallszahl)
@@ -68,16 +66,20 @@
   - [Item-Id relativ zum Objekt-Item ermitteln](#item-id-relativ-zum-objekt-item-ermitteln)
   - [Suspend-Ende in einen Text einsetzen](#suspend-ende-in-einen-text-einsetzen)
 - [Variablen](#variablen)
-- [Vollständiges Beispiel](#vollst%C3%A4ndiges-beispiel)
-- [Zusatzfunktionen für eval](#zusatzfunktionen-f%C3%BCr-eval)
-  - [Beispiel](#beispiel-4)
-  - [Nutzung mit Item "[autoblind]"](#nutzung-mit-item-autoblind)
+- [Zustände zum Sperren und zeitweisen Deaktivieren der Automatik](#zust%C3%A4nde-zum-sperren-und-zeitweisen-deaktivieren-der-automatik)
+  - [Sperren](#sperren)
+    - ["Lock"-Item](#lock-item)
+    - ["Lock"-Zustand](#lock-zustand)
+  - [Zeitweises Deaktivieren](#zeitweises-deaktivieren)
+    - ["Suspend"-Item](#suspend-item)
+    - ["Manuell"-Item](#manuell-item)
+    - ["Suspend"-Zustand](#suspend-zustand)
 - [Zusätzliche Kommandos für das CLI Plugin](#zus%C3%A4tzliche-kommandos-f%C3%BCr-das-cli-plugin)
+- [Vollständiges Beispiel](#vollst%C3%A4ndiges-beispiel)
 - [Lösungen für konkrete Anwendungen](#l%C3%B6sungen-f%C3%BCr-konkrete-anwendungen)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
-#Grundsätzliches#
-##Funktionalität##
+#Funktionalität#
 Über zusätzliche Items in den items/*.conf-Dateien können Objekte definiert werden, die eine beliebige Anzahl benutzerdefinierter Zustand haben. Jeder Zustand kann Sets von Einstiegs- und Ausstiegsbedingungen haben, sowie diverse Aktionen auslösen, wenn der Zustand aktiv wird. In regelmäßigen Intervallen werden die Zustände für jedes Objekt geprüft.
 
 - Wenn die Ausstiegsbedingungen des aktuellen Zustands nicht erfüllt sind bleibt das Objekt im aktuellen Zustand.
@@ -136,7 +138,8 @@ Beim Herunterladen von GitHub muss man darauf achten, aus welchem Zweig ("Branch
 
 __Diese Dokumentation orientiert sich am Entwicklungsstand im develop-Zweig.__
 
-#Der Datentyp "AbValue"#
+#Grundsätzliches#
+##Der Datentyp "AbValue"##
 Für viele Attribute im Bereich der Bedingungen und Aktionen wird der Plugin-eigene Datentyp "AbValue" verwendet. Dieser Datentyp ermöglicht die Angabe von Werten auf drei Arten:
 
 - Als statischer Wert:  
@@ -153,9 +156,9 @@ Für viele Attribute im Bereich der Bedingungen und Aktionen wird der Plugin-eig
  
 Attribute, die diesen Datentyp verwenden sind entsprechend gekennzeichnet.
 
-##Beispiele##
+###Beispiele###
 
-###Angabe des Wertes "100":###
+__Angabe des Wertes "100":__
 
         as_set_height = 100
         
@@ -163,17 +166,35 @@ oder auch:
 
         as_set_height = value: 100
         
-###Übernahme des Werts aus dem Item "test.wert"###
+__Übernahme des Werts aus dem Item "test.wert"__
 
         as_value_wert = item: test.wert
         
-###Ausführen einer Funktion und verwenden des Rückgabewerts der Funktion###
+__Ausführen einer Funktion und verwenden des Rückgabewerts der Funktion__
 
         as_set_lamella = eval:autoblind_eval.sun_tracking()
         
-###Verwenden einer Variable des Plugins###
+__Verwenden einer Variable des Plugins__
 
         as_value_laststate = var:current.state_id
+
+##Relative Item-Angaben##
+Wenn bei den pluginspezifischen Attributen ("`as_*`") Item Ids angegeben werden müssen, so besteht die Möglichkeit, diese Item Ids relativ zum [Objekt-Item](#die-grundkonfiguration-f%C3%BCr-eine-automatik-das-objekt-item) anzugeben.
+Relative Item-Angaben werden dadurch gekennzeichnet, dass sie mit einem oder mehreren Punkten ("`.`") beginnen. Ein Punkt steht dabei für die Id des Objekt-Items. Jeder weitere Punkt reduziert die Id des Objekt-Items um den jeweils letzten Teil.
+
+Relative Item-Angaben können auch in [Vorgabezuständen](#vorgabezust%C3%A4nde-verwenden) verwendet werden. Das zugehörige Objekt-Item ist dann jeweils das Objekt-Item, in dem der Vorgabezustand verwendet wird. Dadurch kann in Vorgabezuständen bereits auf Items verwiesen werden, die für jedes AutoBlind Objekt unterschiedlich sind.
+
+Eine solche Angabe kann nur verwendet werden, wenn über ein Attribut ein Item angegeben werden muss. Wenn eine Item-Id als Zeichenkette benötigt wird (beispielsweise als Vergleichswert für "`as_value_laststate`"), kann die eval-Funktion "`get_relative_itemid`" verwendet werden.
+
+###Beispiele###
+
+Das zugehörige Objekt-Item hat die Id "`beispiel.raffstore1.automatik.rules`".
+
+* "`.subitem`" wird zu "`beispiel.raffstore1.automatik.rules.subitem`"
+* "`..subitem`" wird zu "`beispiel.raffstore1.automatik.subitem`"
+* "`...subitem`" wird zu "`beispiel.raffstore1.subitem`"
+* "`....subitem`" wird zu "`beispiel.subitem`"
+* "`...subitem.subsubitem`" wird zu "`beispiel.raffstore1.subitem.subsubitem`"
 
 #Konfiguration des Plugins#
  
@@ -270,16 +291,17 @@ Es können beliebig viele Objekt-Items und damit beliebig viele Automatiken ange
 ##Grundlegende Einstellungen##
 Über die folgenden Attribute werden die grundlegenden Einstellungen für eine Automatik festgelegt
 
-    [test]
-        [[beispiel]]
+    [beispiel]
+        [[raffstore1]]
             [[[automatik]]]
-                type = bool
-                as_plugin = active
-                name = Ein nettes Beispiel
-                as_startup_delay = 10
-                as_laststate_item_id = test.beispiel.laststate_id
-                as_laststate_item_name = test.beispiel.laststate_name
-                as_repeat_actions = true
+                [[[[rules]]]]
+                    type = bool
+                    name = Automatik Raffstore 1
+                    as_plugin = active
+                    as_startup_delay = 30
+                    as_laststate_item_id = beispiel.raffstore1.automatik.state_id
+                    as_laststate_item_name = beispiel.raffstore1.automatik.state_name
+                    as_repeat_actions = true
 
 
 __type (obligatorisch):__  
@@ -287,15 +309,15 @@ _Datentp des Items_
 
 Für das Objekt-Item muss immer der Datentyp "bool" verwendet werden
 
-__as_plugin (obligatorisch):__  
-_Kennzeichnet das Item als Objekt-Item des AutoBlind-Plugins_  
-
-Der Wert dieses Attributs muss zwingend "`active`" sein, damit das Plugin das Item berücksichtigt. Zu Debuggingzwecken kann der Wert dieses Attributs auf einen anderen Wert geändert werden, dadurch wird das Plugin das Objekt ignorieren.
-
 __name (optional):__  
 _Name des Items_  
 
 Wenn das Attribut nicht angegeben ist, wird die Id des Items als Name verwendet.
+
+__as_plugin (obligatorisch):__  
+_Kennzeichnet das Item als Objekt-Item des AutoBlind-Plugins_  
+
+Der Wert dieses Attributs muss zwingend "`active`" sein, damit das Plugin das Item berücksichtigt. Zu Debuggingzwecken kann der Wert dieses Attributs auf einen anderen Wert geändert werden, dadurch wird das Plugin das Objekt ignorieren.
 
 __as_startup_delay (optional):__  
 _Startverzögerung der ersten Zustandsermittlung beim Start von smarthome.py_  
@@ -311,12 +333,14 @@ In das hier angegebene Item wird die Id des aktuellen Zustands abgelegt. Das Ite
 
 Sofern verwendet, sollte das Item für "`as_laststate_item_id`" wie folgt definiert werden
 
-    [test]
-        [[beispiel]]
-            [[[laststate_id]]]
-                type = str
-                visu_acl = r
-                cache = yes
+    [beispiel]
+        [[raffstore1]]
+            [[[automatik]]]
+                [[[[state_id]]]]
+                    type = str
+                    name = Id des aktuellen Zustands
+                    visu_acl = r
+                    cache = yes
 
 __as_laststate_item_name (optional):__  
 _Id des Items, in dem der Name des aktuellen Zustands abgelegt wird_
@@ -325,12 +349,14 @@ In das hier angegebene Item wird der Name des aktuellen Zustands abgelegt. Das I
 
 Sofern verwendet, sollte das Item für "`as_laststate_item_name`" wie folgt definiert werden
 
-    [test]
-        [[beispiel]]
-            [[[laststate_name]]]
-                type = str
-                visu_acl = r
-                cache = yes
+    [beispiel]
+        [[raffstore1]]
+            [[[automatik]]]
+                [[[[state_name]]]]
+                    type = str
+                    name = Name des aktuellen Zustands
+                    visu_acl = r
+                    cache = yes
 
 __as_repeat_actions (optional):__  
 _Wiederholen der Aktionen bei unverändertem Zustand_
@@ -342,13 +368,14 @@ Der Parameter verwendet den [Datentyp AbValue](#der-datentyp-abvalue)
 ##Einstellungen zum Auslösen der Zustandsermittlung##
 Eine Neuermittlung des aktuellen Zustands wird jedesmal durchgeführt, wenn ein Wert für das Objekt-Item geschrieben wird. Somit können die Standardmöglichkeiten von smarthome.py wie "`cycle`", "`crontab`" und "`eval_trigger`" verwendet werden, um die Neuermittlung des aktuellen Zustands auszulösen. 
 
-    [test]
-        [[beispiel]]
+    [beispiel]
+        [[rafffstore2]]
             [[[automatik]]]
-                <...>
-                cycle = 300
-                crontab = 0 5 * * | 0 6 * * 
-                eval_trigger = raum1.licht.decke | raum1.licht.wand
+                [[[[rules]]]]
+                    <...>
+                    cycle = 300
+                    crontab = 0 5 * * | 0 6 * * 
+                    eval_trigger = beispiel.trigger.raffstore | beispiel.raffstore2.automatik.anwesenheit
 
 Details zu diesen Attributen können der [smarthome.py Dokumentation](http://mknx.github.io/smarthome/config.html#crontab) entnommen werden.
 
@@ -371,14 +398,15 @@ Es ist auch möglich andere Wege zu verwenden, um den Wert des Objekt-Items zu s
 Alle Items unterhalb des Objekt-Items beschreiben Zustände des Objekts ("Zustands-Item"). Die Ids der Zustands-Items sind beliebig. Sie werden als Werte für das über "`as_laststate_item_id`" angegebene Item verwendet um den aktuellen Zustand abzulegen.
 
 
-    [test]
-        [[beispiel]]
+    [beispiel]
+        [[raffstore1]]
             [[[automatik]]]
-                [[[[day]]]]
-                type = foo
-                name = Tag
-                as_name = eval: sh.eine_funktion()
-
+                [[[[rules]]]]
+                    [[[[Tag]]]]
+                        type = foo
+                        name = Tag
+                        as_name = eval: sh.eine_funktion()
+        
 
 __type (obligatorisch):__  
 _Datentp des Items_  
@@ -420,6 +448,8 @@ Die folgenden Regeln kommen zur Anwendung:
 
 - Ein Zustand der weder Einstiegs- noch Ausstiegsbedingungsgruppen hat kann immer aktueller Zustand werden und immer verlassen werden. Solch ein Zustand kann als Default-Zustand am Ende der Zustände definiert werden.
 
+__Wichtiger Hinweis zu Ausstiegsbedingungsgruppen:__   
+Ausstiegsbedingungsgruppen verhindern das Verlassen von Zuständen in jedem Fall. Dadurch können ggf. auch wichtigere Zustände wie "Lock" oder "Suspend" nicht erreicht werden! Aus diesem Grund sollten Ausstiegsbedingungsgruppen nicht mehr verwendet werden. Die Unterstützung von Ausstiegsbedingungsgruppen wird möglicherweise in Zukunft entfernt.
 
 ##Aktionen##
 Jeder Zustand kann eine beliebige Anzahl an Aktionen definieren. Sobald ein Zustand aktueller Zustand wird werden alle Aktionen des Zustands ausgeführt. Wenn der Zustand bei weiteren Neuberechnungen des aktuellen Zustand aktuell bleibt, werden die Aktionen unter bestimmten Bedingungen erneut ausgeführt. Details zu den Aktionen werden im Abschnitt [Aktionen](#aktionen) erläutert.
@@ -429,32 +459,28 @@ Bedingungen und Aktionen beziehen sich überlicherweise auf Items. Diese Items m
 
 ##Beispiel##
 
-    [test]
-        [[beispiel]]
+    [beispiel]
+        [[raffstore1]]
             [[[automatik]]]
-                <Allgemeine Objektkonfiguration>
-                as_item_height = test.height
-                as_item_lamella = test.lamella
-                [[[[day]]]]
-                    type = foo
-                    name = Tag
-                    as_set_height = value:0
-                    as_set_lamella = value:100
-                    [[[[[enter]]]]]
-                        <Bedingungen>
-                    [[[[[leave]]]]]
-                        <Bedingungen>
-                [[[[night]]]]
-                    type = foo
-                    name = Nacht
-                    as_set_height = value:100
-                    as_set_lamella = value:0    
-                    [[[[[enter_todark]]]]]
-                        <Bedingungen um den Zustand anzusteuern, wenn es zu dunkel ist>
-                    [[[[[enter_tolate]]]]]
-                        <Bedingungen um den Zustand anzusteuern, wenn es zu spät ist>
-                    [[[[[leave]]]]]
-                        <Bedingungen um den Zustand wieder zu verlassen>
+                [[[[rules]]]]
+                    <Allgemeine Objektkonfiguration>
+                   
+                    [[[[Tag]]]]
+                        type = foo
+                        name = Tag
+                        <Aktionen bei Zustand "Tag">
+                        [[[[[enter]]]]]
+                            <Bedingungen>
+                        [[[[[leave]]]]]
+                            <Bedingungen>
+                    [[[[Nacht]]]]
+                        type = foo
+                        name = Nacht
+                        <Aktionen bei Zustand "Nacht">
+                        [[[[[enter_todark]]]]]
+                            <Bedingungen um den Zustand anzusteuern, wenn es zu dunkel ist>
+                        [[[[[enter_tolate]]]]]
+                            <Bedingungen um den Zustand anzusteuern, wenn es zu spät ist>
 
 
 __Attribute "`as_item_height`" und "`as_item_lamella`":__  
@@ -558,38 +584,36 @@ Das sich Altersbedingungen auf das Alter der hinterlegten Items beziehen können
 
 ##Beispiel##
 
-    [test]
-        [[beispiel]]
+    [beispiel]
+        [[raffstore1]]
             [[[automatik]]]
-                 <...>
-                as_item_height = test.height
-                as_item_lamella = test.lamella
-                as_item_brightness = test.brightness
-                [[[[twilight]]]]
-                    type = foo
-                    name = Dämmerung
-                    as_set_height = value:100
-                    as_set_lamella = value:25
-                    [[[[[enter]]]]]                   
-                        as_min_brightness = 500
-                        as_max_brightness = value:1000
-                    
-                [[[[night]]]]
-                    type = foo
-                    name = Nacht
-                    as_set_height = value:100
-                    as_set_lamella = value:0
-                    [[[[[enter_todark]]]]]
-                        as_max_brightness = 500
-                    
-                [[[[special]]]]
-                    type = foo
-                    name = Ein spezielles Bedingungsset
-                    as_set_height = value:66
-                    as_set_lamella = value:33
-                    [[[enter]]]
-                        as_min_brightness = item:test.wert
-                        as_max_brightness = eval:sh.test.wert() + 500                                                                                         
+                [[[[rules]]]]
+                    <...>
+                    as_item_height = beispiel.raffstore1.hoehe
+                    as_item_lamella = beispiel.raffstore1.lamelle
+                    as_item_brightness = beispiel.wetterstation.helligkeit
+                    [[[[[Daemmerung]]]]]
+                        type = foo
+                        name = Dämmerung
+                        <Aktionen>
+                        [[[[[[enter]]]]]]
+                            as_min_brightness = 500
+                            as_max_brightness = value:1000
+                        
+                    [[[[[Nacht]]]]]
+                        type = foo
+                        name = Nacht
+                        <Aktionen>
+                        [[[[[[enter_todark]]]]]]
+                            as_max_brightness = 500
+                        
+                    [[[[[Sonder]]]]]
+                        type = foo
+                        name = Ein spezielles Bedingungsset
+                        <Aktionen>
+                        [[[[[[enter]]]]]]
+                            as_min_brightness = item:test.wert
+                            as_max_brightness = eval:sh.test.wert() + 500                                                                                         
 
 
                           
@@ -734,30 +758,35 @@ Das Attribut "`as_delay_<Aktionsname>`" verwendet den [Datentyp AbValue](#der-da
 
 ##Beispiel##
 
-    [test]
-        [[beispiel]]
+    [beispiel]
+        [[raffstore]]
             [[[automatik]]]
-                <...>
-                as_item_height = test.height
-                as_mindelta_height = 10
-                as_item_lamella = test.lamella
-                as_mindelta_lamella = 5
-                [[[[twilight]]]]
+                [[[[rules]]]]
                     <...>
-                    as_set_height = value:100
-                    as_set_lamella = value:25
-                [[[[night]]]]
-                    <...>
-                    as_set_height = value:100
-                    as_set_lamella = value:0
-                [[[[suntracking]]]]
-                    <...>
-                    as_set_height = value:100
-                    as_set_lamella = eval:autoblind_eval.sun_tracking()
-                [[[[logic]]]]
-                    <...>
-                    as_trigger_logic1 = myLogic:42
-                    as_delay_logic1 = 10
+                    as_item_height = beispiel.raffstore1.hoehe
+                    as_mindelta_height = 10
+                    as_item_lamella = beispiel.raffstore1.lamelle
+                    as_mindelta_lamella = 5
+                    [[[[[Daemmerung]]]]]
+                        <...>
+                        as_set_height = value:100
+                        as_set_lamella = value:25
+                        <...>
+                    [[[[[Nacht]]]]]
+                        <...>
+                        as_set_height = value:100
+                        as_set_lamella = value:0
+                        <...>
+                    [[[[[Nachfuehren]]]]]
+                        <...>
+                        as_set_height = value:100
+                        as_set_lamella = eval:autoblind_eval.sun_tracking()
+                        <...>
+                    [[[[[Sonder]]]]]
+                        <...>
+                        as_trigger_logic1 = myLogic:42
+                        as_delay_logic1 = 10
+                        <...>
 
 #Vorgabezustände verwenden#
 Es ist möglich Vorgabezustände in der Konfiguration zu definieren und diese später für konkrete Objekte anzuwenden. Dabei können im konkreten Zustand auch Einstellungen des Vorgabezustands überschrieben werden.
@@ -770,62 +799,62 @@ Im konkreten Zustands-Item kann das Vorgabezustand-Item über das Attribut
 
 eingebunden werden. Die Vorgabezustand-Items können geschachtelt werden, dass heißt ein Vorgabezustand kann also selbst wiederum über `as_use` von einem weiteren Vorgabezustand abgeleitet werden. Um unnötige Komplexität und Zirkelbezüge zu vermeiden ist die maximale Tiefe jedoch auf 5 Ebenen begrenzt.
 
-###Beispiel###
+##Beispiel##
                 
-    [autoblind]
+    [beispiel]
         [[default]]
             <...>
-            [[[night]]]
+            as_item_height = ...hoehe
+            [[[Nacht]]]
                 <...>
                 [[[[enter]]]]
                     (...)
                 as_set_height = value:100
                 as_set_lamella = 0
-            [[[dawn]]]
+            [[[Morgens]]]
                 <...>
                 [[[[enter]]]]
                     <...>
                 as_set_height = value:100
                 as_set_lamella = 25
                 
-            [[[dusk]]]
+            [[[Abends]]]
                 <...>
                 [[[[enter]]]]
                     <...>
                 as_set_height = value:100
                 as_set_lamella = 75
                     
-            [[[day]]]
+            [[[Tag]]]
                 <...>
                 [[[[enter]]]]
                     <...>
                 as_set_height = value:0
                 as_set_lamella = 100
                                  
-    [test]
-        [[beispiel]]
+    [beispiel]
+        [[raffstore1]]
             [[[automatik]]]
-                <...>
-                as_item_height = raum1.raffstore.height
-                as_item_lamella = raum1.raffstore.lamella
-                [[[[night]]]]
-                    as_use = autoblind.default.night
-                    [[[[[enter_additional]]]]]
-                        <... zusätzliche Einstiegsbedingung ...>
-                [[[[dawn]]]]
-                    as_use = autoblind.default.dawn
-                [[[[dusk]]]]
-                    as_use = autoblind.default.dusk
-                    [[[[[enter]]]]]
-                        <... Änderungen an der Einstiegsbedingung des Vorgabezustands ...>
-                [[[[suntracking]]]]
-                    (...)
-                    as_set_height = value:100
-                    as_set_lamella = eval:autoblind_eval.SunTracking()
-                [[[[day]]]]
-                    as_use = autoblind.default.day
-            
-Wie hier erkennbar ist werden die Items und die Werte für die Aktionen an unterschiedlichen Stellen festgelegt. Die Items werden im konkreten Objekt-Item definiert, während die Werte im Vorgabezustand festgelegt werden. Analog kann mit Bedingungen verfahren werden.
+                [[[[rules]]]]
+                    <...>
+                    as_item_lamella = beispiel.raffstore1.lamelle
+                    [[[[[Nacht]]]]]
+                        as_use = beispiel.default.Nacht
+                        [[[[[[enter_additional]]]]]]
+                            <... zusätzliche Einstiegsbedingung ...>
+                    [[[[[Morgens]]]]]
+                        as_use = beispiel.default.Morgens
+                    [[[[[Abends]]]]]
+                        as_use = beispiel.default.Abends
+                        [[[[[[enter]]]]]]
+                            <... Änderungen an der Einstiegsbedingung des Vorgabezustands ...>
+                    [[[[[Nachfuehren]]]]]
+                        <...>
+                        name = Zusätzlicher Zustand, der nicht aus den Vorgabezuständen kommt
+                        as_set_height = value:100
+                        as_set_lamella = eval:autoblind_eval.sun_tracking()
+                    [[[[[Tag]]]]]
+                        as_use = autoblind.default.day
 
 #Vordefinierte Funktionen#
 
@@ -855,18 +884,9 @@ Liefert den Wert der [Variable](#variablen) "`varname`"
 
 ##Item-Id relativ zum Objekt-Item ermitteln##
 
-    autoblind_eval.get_item(subitem_id, parent_level=0)
+    autoblind_eval.get_relative_itemid(subitem_id)
     
-Eine Item-Id relativ zur Item-Id des Objekt-Items wird ermittelt. Über "`parent_level`" kann dabei angegeben werden, wieviele Ebenen oberhalb des Objekt-Items die zurückzuliefernde Item-Id sein soll. "`subitem_id`" ist der letzte Teil der Item-Id, die angefügt wird.
-
-__Beispiele:__  
-Ausgehend vom Objekt-Item "`test.beispiel.automatik`":
-
-        autoblind_eval.get_item("subitem") --> test.beispiel.automatik.subitem
-        autoblind_eval.get_item("subitem", 0) --> test.beispiel.automatik.subitem
-        autoblind_eval.get_item("subitem", 1) --> test.beispiel.subitem
-        autoblind_eval.get_item("subitem", 2) --> test.subitem
-        autoblind_eval.get_item("subitem", 3) --> subitem
+Eine Item-Id relativ zur Item-Id des Objekt-Items wird ermittelt. Die Ermittlung erfolgt dabei mit der gleichen Rotine, die zur [relativen Ermittlung von Items]() verwendet wird.
     
 ##Suspend-Ende in einen Text einsetzen
 
@@ -888,203 +908,149 @@ _Die Id des Status, der gerade geprüft wird_
 __current.state_name:__
 _Der Name des Status, der gerade geprüft wird_
 
-#Vollständiges Beispiel#
 
-Zunächst definieren wir ein paar Vorgabezustände:
+#Zustände zum Sperren und zeitweisen Deaktivieren der Automatik#
+Oftmals ist es wünschenswert die Automatik zu Sperren ("Lock") oder aber die Automatik nach einer manuellen Betätigung für eine bestimmte Zeit zu deaktivieren ("Suspend"). Dies kann über entsprechende "Lock" bzw. "Suspend"-Zustände realisiert werden.
 
-    [autoblind]
-        [[default]]            
-            as_item_temperature = weatherstation.temperature
-            [[[night]]]
-                name = Nacht
-                as_set_height = value:100
-                as_set_lamella = 0
-                [[[[enter]]]]
-                    as_max_brightness = 500
-                    as_min_time = 09:00
-                    as_max_time = 19:00
-                    as_negate_time = True
-            [[[dawn]]]
-                name = Morgendämmerung
-                as_set_height = value:100
-                as_set_lamella = 25          
-                [[[[enter]]]]
-                    as_min_brightness = 500
-                    as_max_brightness = 1000      
-            [[[dusk]]]
-                name = Abenddämmerung
-                as_set_height = value:100
-                as_set_lamella = 75
-                [[[[enter]]]]
-                    as_min_brightness = 500
-                    as_max_brightness = 1000
-            [[[suntrack]]]
-                name =  Tag (Sonnernstand nachführen)
-                [[[[enter]]]]
-                    as_min_brightness = 50000
-                    as_min_sun_azimut = 140
-                    as_max_sun_azimut = 220
-                    as_min_sun_altitude = 20
-                    as_min_temperature = 25
-                 [[[[leave_todark]]]]
-                    as_max_brightness = 30000
-                    as_min_delay = 1200
-                 [[[[leave_azimut]]]
-                    as_min_sun_azimut = 140
-                    as_max_sun_azimut = 220
-                    as_negate_sun_azimut = True                 
-            [[[day]]]
-                name = Tag (statisch)
-                as_set_height = value:0
-                as_set_lamella = 100
-                             
-__Anmerkungen:__
-- Keines dieser Items hat das Attribut `as_plugin`.
-- Das Item zur Ermittlung der Temperatur ist eine Ebene über den Vorgabezuständen definiert. Bedingungen zu diesem Item können in den Vorgabezuständen, aber auch in den konkreten Zuständen, die die Vorgabezustände importieren, verwendet werden.
-- Das Item zur Ermittlung der Helligkeit ist nicht eine Ebene über den Vorgabezuständen definiert. Es muss sichergestellt werden, dass jedes konkrete Objekt, das einen entsprechenden Vorgabezustand definiert, ein Attribut `as_item_brightness` zur Angabe des Items, über das die Helligkeit ermittelt wird, hat. Es ist dabei möglich, das verschiedene konkrete Zustände den gleichen Vorgabezustand importieren, aber unterschiedliche Items zur Ermittlung der Helligkeit definiert haben.
-- Einstiegsbedingung "autoblind.default.night.enter": Die Zeitbedingung wird negiert. In diesem Fall kann der Zustand zwischen 19:00 und 09:00 Uhr aktiver Zustand werden, wenn die Helligkeit unter 500 liegt.
-- Der Zustand "autoblind.default.suntrack" hat zwei Ausstiegsbedingungen. "leave_todark" ist erfüllt, wenn die Helligkeit für mindestens 1200 Sekunden zu niedrig ist.  "leave_azimut" ist erfüllt, wenn die Sonnenposition außerhalb des angegebenen Bereichs ist, unabhängig von der Helligkeit.
-                                 
-Nun brauchen wir die Items für den Raffstore, der gesteuert werden soll:
+##Sperren##
+Die Sperre soll aktiv sein, wenn ein "Lock"-Item den Wert "`true`" hat.
 
-    [test]
-        [[beispiel]]
-            name = Raffstore Raum 1
-            [[[updown]]]
-                type = bool
-                knx_dpt = 1
-                knx_send = 1/1/1
-                visu_acl = rw
-                enforce_updates = on
-            [[[stepstop]]]
-                type = bool
-                knx_dpt = 1
-                knx_send = 1/1/2
-                visu_acl = rw
-                enforce_updates = on
-            [[[height]]]
-                type = num
-                knx_dpt = 5.001
-                knx_send = 1/1/3
-                knx_init = 1/1/4
-                visu_acl = rw
-                cache = on
-            [[[lamella]]]
-                type = num
-                knx_dpt = 5.001
-                knx_send = 1/1/5
-                knx_init = 1/1/6
-                visu_acl = rw
-                cache = on
+###"Lock"-Item###
+Zunächst muss das "Lock"-Item definiert werden
+
+    [beispiel]
+        [[raffstore1]]
             [[[automatik]]]
                 [[[[lock]]]]
                     type = bool
-                    knx_dpt = 1
-                    knx_send = 1/1/7
-                    knx_status = 1/1/8
-                    knx_listen = 1/1/7 | 1/0/7
+                    name = Sperr-Item
                     visu_acl = rw
                     cache = on
+
+###"Lock"-Zustand###
+Der "Lock"-Zustand geht allen anderen Zuständen vor und wird deshalb als erster Zustand definiert. Zudem muss eine Änderung des "Lock"-Items direkt eine Zustandsermittlung auslösen, das "Lock"-Item wird daher in die Liste der "`eval_trigger`" aufgenommen
+
+    [beispiel]
+        [[raffstore1]]
+            [[[automatik]]]
+                [[[[rules]]]]
+                    eval_trigger = <andere Einträge> | beispiel.raffstore.automatik.lock
+                    as_item_lock = beispiel.raffstore.automatik.lock
+                    [[[[[Lock]]]]]
+                        type = foo
+                        name = Manuell gesperrt                        
+                        [[[[[[enter]]]]]]
+                            as_value_lock = true
+
+##Zeitweises Deaktivieren##
+Nach einer manuellen Betätigung soll die Automatik für eine bestimmte Zeit deaktiviert werden. Die Zeit soll nach jeder manuellenBetätigung neu anfangen zu laufen.
+
+###"Suspend"-Item###
+Zunächst wird ein "Suspend"-Item definiert, dass die Deaktivierung anzeigt und über das die Deaktivierung auch wieder beendet werden kann:
+
+    [beispiel]
+        [[raffstore1]]
+            [[[automatik]]]
                 [[[[suspend]]]]
                     type = bool
-                    knx_dpt = 1
-                    knx_send = 1/1/9
-                    visu_acl = r  
-                [[[[laststate_id]]]]
-                    type = str
-                    visu_acl = r
-                    cache = on
-                [[[[laststate_name]]]]
-                    type = str
-                    visu_acl = r
-                    cache = on
-			
-Wir können nun unser spezifisches Autoblind Objekt-Item mit allen erforderlichen untergeordneten Items zur Steuerung dieses Raffstores anlegen
-            
-                [[[[autoblind]]]]
+                    name = Suspend-Item
+                    visu_acl = rw
+                    
+                    
+__Achtung:__ Beim "Suspend"-Item niemals "enforce_updates = yes" setzen! Das führt dazu dass das Setzen des Suspend-Items bei der Initialisierung zu einem endlosen sofortigen Wiederaufruf der Statusermittlung führt!
+
+###"Manuell"-Item###
+Das "Manuell" kapselt alle Item-Änderungen, die als manuelle Betätigung gelten sollen. Es wird so angelegt, dass der Wert des Items bei jeder manuellen Betätigung invertiert wird:
+
+    [beispiel]
+        [[raffstore1]]
+            [[[automatik]]]
+                [[[[manuell]]]]
                     type = bool
-                    name = Ein nettes Beispiel
-                    as_plugin = active
-                    cycle = 300
-                    as_lock_item = test.beispiel.auto_lock
-                    as_suspend_item = raum1.raffstore.auto_suspend
-                    as_suspend_time = 7200
-                    as_suspend_watch = raum1.raffstore.updown | raum1.raffstore.stepstop
-                    as_laststate_item_id = raum1.raffstore.auto_laststate_id
-                    as_laststate_item_name = raum1.raffstore.auto_laststate_name        
-                    as_item_height = raum1.raffstore.height
-                    as_item_lamella = raum1.raffstore.lamella
-                    as_item_presence = raum1.presence
-                    as_item_brightness = weatherstation.brightness
-                    [[night]]
-                        as_use = autoblind.default.night
-                        [[[enter_presence]]]
-                            as_max_brightness = 750
-                            as_min_time = 09:00
-                            as_max_time = 19:00
-                            as_negate_time = True
-                            as_value_presence = True
-                        [[[[enter]]]]
-                            as_value_presence = False
-                                                    
-                    [[dawn]]
-                        as_use = autoblind.default.dawn
-                    [[dusk]]
-                        as_use = autoblind.default.dusk            
-                    [[suntracking]]
-                        as_use = autoblind.default.suntracking
-                    [[day]]
-                        as_use = autoblind.default.day
+                    name = Manuelle Bedienung                    
+                    eval_trigger = beispiel.raffstore1.aufab | beispiel.raffstore1.step
+                    as_manual_invert = true
+                    
+Das zusätzliche Attribut "`as_manual_invert`" veranlasst das AutoBlind-Plugin, dem Item eine eval-Funktion hinzuzufügen, über die der Wert des Items bei jedem Triggern durch eines der in eval_trigger gelisteten Items invertiert wird. Dies kann man theoretisch auch selbst tun, dann muss statt dem Attribut
+    
+        as_manual_invert = true
+        
+in diesem Fall das Attribut
+
+        eval = not sh.beispiel.raffstore1.automatik.manuell()
+        
+angegeben werden
+
+In bestimmten Fällen ist es erforderlich, das Item-Änderungen, die durch bestimmte Aufrufe ausgelöst werden, nicht als manuelle Betätigung gewertet werden. Hierzu zählt zum Beispiel die Rückmeldung der Raffstore-Position nach dem Verfahren durch den Jalousieaktor.
+Hierfür stehen zwei weitere Attribute bereit:
+
+__as_manual_include__  
+_Liste der Aufrufe, die als "manuelle Betätigung" gewertet werden sollen_  
+
+__as_manual_exclude__  
+_Liste der Aufrufe, die nicht als "manuelle Betätigung" gewertet werden sollen_  
+
+Bei beiden Attributen wird eine Liste von Elementen angegeben. Die einzelnen Elemente bestehen dabei aus dem Aufrufenden ("`Caller`") einem Doppelpunkt und der Quelle ("`Source`"). Mehrere Elemente werden durch "|" getrennt. Für "`Caller`" und "`Source`" kann dabei jeweils auch "*" angegeben werden, dies bedeutet, dass der jeweilige Teil nicht berücksichtigt werd.
+
+Wenn bei der Prüfung festgestellt wird, dass ein Wert über eine Eval-Funktionalität geändert wurde, so wird die Änderung zurückverfolgt bis zur ursprünglichen Änderung, die die Eval-Kette ausgelöst hat. Diese ursprüngliche Änderung wird dann geprüft.
+
+Der Wert von "`Caller`" zeigt an, welche Funktionalität das Item geändert hat. Der Wert von "`Source`" ist Abhängig vom Caller. Häufig verwendete "`Caller`" sind:
+
+* "`Init`": Initialisierung von smarthome.py. "`Source`" ist in der Regel leer
+* "`Visu`": Änderung über die Visualisierung (Visu-Plugin). "`Source`" beinhaltet die IP und den Port der Gegenstelle
+"`KNX`": Änderung über das KNX-Plugin. "`Source`" ist die physische Adresse des sendenden Geräts
+
+Wenn "`as_manual_include`" oder "`as_manual_exclude`" angegeben sind, muss "`as_manual_invert`" nicht angegeben werden.
+
+    [beispiel]
+        [[raffstore1]]
+            [[[automatik]]]
+                [[[[manuell]]]]
+                    type = bool
+                    name = Manuelle Bedienung                    
+                    eval_trigger = beispiel.raffstore1.aufab | beispiel.raffstore1.step | beispiel.raffstore1.hoehe | beispiel.raffstore1.lamelle
+                    as_manual_exclude = KNX:1.1.42 | Init:*
+
+Hier werden alle Änderungen der Items "beispiel.raffstore1.aufab", "beispiel.raffstore1.step", "beispiel.raffstore1.hoehe" und "beispiel.raffstore1.lamelle" als manuelle Betätigung gewertet, sofern Sie nicht durch das KNX-Gerät mit der physischen Adresse 1.1.42 (dem Jalousieaktor) oder durch die Initialisierung von smarthome.py erfolgt sind.
             
-__Remarks:__
-- Das Attribut `as_plugin` ist für das Objekt-Item angegeben
-- Der Zustand "night" verwendet den Vorgabezustand, es werden jedoch einige Änderungen vorgenommen:
-    - Die Einstiegsbedingungsgruppe "enter" wird um eine weitere Bedingung erweitert
-    - Eine weitere Einstiegsbedingungsgruppe "enter_presence" wird hinzugefügt
-- In diesem Beispiel wird die Neuermittlung des aktuellen Zustands alle 5 Minuten (300 Sekunden) ausgelöst. Anstatt `cycle` kann auch `crontab` oder `eval_trigger` verwendet werden, um die Neuermittlung des aktuellen Zustands auszulösen.
+###"Suspend"-Zustand###
+Der "Suspend"-Zustand geht allen anderen Zuständen bis auf den "Lock"-Zustand vor und wird deshalb als zweiter Zustand hinter dem "Lock"-Zustand definiert. Zudem muss eine Änderung des "Suspend"-Items und des "Manuell"-Items direkt eine Zustandsermittlung auslösen. Die beiden Items werden daher in die Liste der "`eval_trigger`" aufgenommen
 
-#Zusatzfunktionen für eval#
-Das Plugin enthält zwei Funktionen, die in eval-Bedingungen verwendet werden können, um die Herkunft des eval_triggers zu prüfen:
+    [beispiel]
+        [[raffstore1]]
+            [[[automatik]]]
+                [[[[rules]]]]
+                    eval_trigger = <andere Einträge> | beispiel.raffstore.automatik.suspend | beispiel.raffstore.automatik.manuell
+                    # "Manuell" Item
+                    as_item_manuell = beispiel.raffstore.automatik.manuell
+                    # "Suspend" Item
+                    as_item_suspend = beispiel.raffstore.automatik.suspend
+                    [[[[[Suspend]]]]]
+                        type = foo
+                        name = Ausgesetzt
+                        # Namensermittlung über eval-Funktion
+                        as_name = eval:autoblind_eval.insert_suspend_time("beispiel.raffstore.automatik.suspend")
+                        # Aktionen:
+                        # - "Suspend"-Item setzen
+                        as_set_suspend = True
+                        
+                        # Einstieg in "Suspend": Wenn 
+                        [[[[[[enter_manuell]]]]]]
+                            # - die Zustandsermittlung über das "Manuell"-Item ausgelöst wurde
+                            as_value_trigger_source = beispiel.raffstore.automatik.manuell
+                        
+                        # Verbleib in "Suspend": Wenn	
+                        [[[[[[enter_stay]]]]]]
+                            # - wir bereits in "Suspend" sind
+                            as_value_laststate = var:current.state_id
+                            # - die letzte Änderung des "Manuell"-Items höchstens 3600 Sekunden her ist
+                            as_agemax_manuell = 3600
+                            # - das "Suspend"-Item nicht von irgendwo anders auf "False" gesetzt wurde
+                            as_value_suspend = True                    
 
-        is_changed_by(caller, source, changed_by)
-        
-und        
-        
-        not_changed_by(caller, source, changed_by)
-    
-    
-    
+Da jeder andere Zustand automatisch bedeutet, dass wir uns nicht mehr im Zustand "Suspend" befinden, bekommt jeder andere Zustand (auch "Lock"!) die zusätzliche Aktion 
 
-Die Parameter "`caller`" und "`source`" können direkt aus der eval-Funktion übergeben werden.  
-"`changed_by`" enthält eine Liste der zulässigen bzw. nicht zulässigen caller und source-Werte im Format `["<caller1>:<source1>", "<caller2:source2>", (...), "<callerN:sourceN>"]`
-Die Caller- und Source Werte in der Liste können jeweils durch "*" ersetzt werden, was gleichbedeutent mit "alle caller" bzw. "alle sources" ist.
-
-Um die Funktion zu nutzen, darf kein Item "[autoblind]" existieren, da sonst "`sh.autoblind`" auf das Item verweist. Existiert hingegen kein solches Item, verweist "`sh.autoblind`" auf die Instanz des AutoBlind-Plugins, das die Methoden enthält!
-    
-##Beispiel##
-
-    [test]
-        [[beispiel]]
-            [[[manuell]]]
-            type = bool
-            eval = not sh.test.beispiel.manuell() if sh.autoblind.not_changed_by(caller, source, ["Init:*", "KNX:1.1.7"]) else sh.test.beispiel.manuell()
-            eval_trigger = test.beispiel.move | test.beispiel.stop    
-
-Hier wird der Wert des Items "`test.beispiel.manuell`" bei jeder Änderung von "`test.beispiel.move`" bzw. "`test.beispiel.stop`" invertiert, solange der Auslöser der Änderung nicht die Initialisierung (caller="Init, source egal) oder ein bestimmtes KNX-Gerät (caller="KNX", source="1.1.7" (physische Adresse)) war.
-        
-##Nutzung mit Item "[autoblind]"##
-Wenn ein Item "[autoblind]" existiert, verweist "`sh.autoblind`" auf dieses Item und die zuvor beschriebene Variante kann nicht eingesetzt werden. Sofern auf das Item "[autoblind]" nicht verzichtet werden kann, ist eine Modifikation in smarthome.py erforderlich, um die Funktionen trotzdem nutzen zu können.
-
-Die erforderliche Modifikation ist im GitHub Repository von smarthome.py als [Pull Request 181](https://github.com/mknx/smarthome/pull/181) erfasst. Nach dem Einbau dieses Pull Requests steht eine Methode "`sh.return_plugin(Pluginname)`" zur Verfügung, über die die Instanz des AutoBlind-Plugins ermittelt werden kann.
-
-Geht man diesen Weg muss das obige Beispiel wie folgt angepasst werden:
-
-    [test]
-        [[beispiel]]
-            [[[manuell]]]
-            type = bool
-            eval = not sh.test.beispiel.manuell() if sh.return_plugin("AutoBlind").not_changed_by(caller, source, ["Init:*", "KNX:1.1.7"]) else sh.test.beispiel.manuell()
-            eval_trigger = test.beispiel.move | test.beispiel.stop              
+        as_set_suspend = False
             
 #Zusätzliche Kommandos für das CLI Plugin#
 Auf GitHub wurden für smarthome.py zwei Pull-Requests ([181](https://github.com/mknx/smarthome/pull/181) und [182](https://github.com/mknx/smarthome/pull/182)) angelegt. Sofern diese beiden Pull-Requests in smarthome.py eingebaut sind, registriert das AutoBlind-Plugin zwei eigene Kommandos beim CLI-Plugin.
@@ -1097,9 +1063,11 @@ Zeigt Details zum Objekt Item
 
 Sofern die beiden Pull-Requests fix in smarthome.py aufgenommen werden, werden diese Kommandos weiter ausgebaut.
 
+#Vollständiges Beispiel#
+Ein vollständiges Beispiel findet sich [hier](Example-DE).
+
 #Lösungen für konkrete Anwendungen#
 Im Wiki auf GitHub werden Lösungen für konkrete Anwendungen beschrieben.
 
 * [Gemeinsamer Trigger für mehrere Items](Gemeinsamer-Trigger-für-mehrere-Items)
 * [Status durchschalten](Status-durchschalten)
-* Lock und Suspend per Zustand (noch nicht fertig)

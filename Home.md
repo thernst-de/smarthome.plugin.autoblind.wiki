@@ -2,8 +2,8 @@
 [Go to english home page](https://github.com/i-am-offline/smarthome.plugin.autoblind/wiki/Home-English)
 
 ##Wichtige Inhalte##
-[Dokumentation auf Deutsch](Doku_DE)
-
+[Dokumentation auf Deutsch](Doku-DE)
+[Vollständiges Beispiel](Example-DE).
 
 ##Lösungen für konkrete Anwendungen##
 * [Gemeinsamer Trigger für mehrere Items](Gemeinsamer-Trigger-für-mehrere-Items)
