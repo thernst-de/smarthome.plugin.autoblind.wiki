@@ -887,6 +887,12 @@ Liefert den Wert der [Variable](#variablen) "`varname`"
     autoblind_eval.get_relative_itemid(subitem_id)
     
 Eine Item-Id relativ zur Item-Id des Objekt-Items wird ermittelt. Die Ermittlung erfolgt dabei mit der gleichen Rotine, die zur [relativen Ermittlung von Items]() verwendet wird.
+
+##Item-Wert relativ zum Objekt-Item ermitteln##
+
+    autoblind_eval.get_relative_itemvalue(subitem_id)
+    
+Der Wert eines Items relativ zur Item-Id des Objekt-Items wird ermittelt. Die Ermittlung erfolgt dabei mit der gleichen Rotine, die zur [relativen Ermittlung von Items]() verwendet wird.
     
 ##Suspend-Ende in einen Text einsetzen
 
