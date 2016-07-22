@@ -74,6 +74,7 @@
     - ["Suspend"-Item](#suspend-item)
     - ["Manuell"-Item](#manuell-item)
     - ["Suspend"-Zustand](#suspend-zustand)
+    - ["Dauer der zeitweisen Deaktivierung](#dauer-der-zeitweisen-deaktivierung)
 - [Zusätzliche Kommandos für das CLI Plugin](#zus%C3%A4tzliche-kommandos-f%C3%BCr-das-cli-plugin)
 - [Vollständiges Beispiel](#vollst%C3%A4ndiges-beispiel)
 - [Lösungen für konkrete Anwendungen](#l%C3%B6sungen-f%C3%BCr-konkrete-anwendungen)
@@ -1058,6 +1059,14 @@ Da jeder andere Zustand automatisch bedeutet, dass wir uns nicht mehr im Zustand
 
         as_set_suspend = False
             
+###Dauer der zeitweisen Deaktivierung###
+Die Dauer der zeitweisen Deaktivierung wird in der Plugin-Konfiguration über die Einstellung `suspend_time_default` angegeben. Vorgabewert sind 3600 Sekunden (1 Stunde).
+Wenn die Dauer der zeitweisen Deaktivierung für ein einzelnes Objekt-Item abweichend sein soll, kann dort das Attribut
+
+        as_suspend_time = <Sekunden>
+
+angegeben werden
+
 #Zusätzliche Kommandos für das CLI Plugin#
 Auf GitHub wurden für smarthome.py zwei Pull-Requests ([181](https://github.com/mknx/smarthome/pull/181) und [182](https://github.com/mknx/smarthome/pull/182)) angelegt. Sofern diese beiden Pull-Requests in smarthome.py eingebaut sind, registriert das AutoBlind-Plugin zwei eigene Kommandos beim CLI-Plugin.
 
