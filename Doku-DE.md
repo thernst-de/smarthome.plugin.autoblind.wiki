@@ -303,7 +303,7 @@ Es können beliebig viele Objekt-Items und damit beliebig viele Automatiken ange
                     as_laststate_item_id = beispiel.raffstore1.automatik.state_id
                     as_laststate_item_name = beispiel.raffstore1.automatik.state_name
                     as_repeat_actions = true
-
+                    as_suspend_time = 7200
 
 __type (obligatorisch):__  
 _Datentp des Items_  
@@ -364,6 +364,12 @@ _Wiederholen der Aktionen bei unverändertem Zustand_
 
 Im Normalfall werden Aktionen jedesmal ausgeführt wenn der aktuelle Zustand neu ermittelt wurde. Dies ist unabhängig davon, ob sich der Zustand bei der Neuermittlung geändert hat oder nicht. 
 Dieses Verhalten kann über die Angabe von "`as_repeat_actions = false`" umgestellt werden. Wenn das Attribut auf "`false`" gesetzt ist, werden Aktionen nur ausgeführt, wenn sich der Zustand tatsächlich geändert hat.
+Der Parameter verwendet den [Datentyp AbValue](#der-datentyp-abvalue)
+
+__as_suspend_time (optional):__  
+_Zeit zur Unterbrechung der automatischen Steuerung nach manuellen Aktionen_  
+
+Nach manuellen Aktionen kann die Automatik für eine bestimmte Zeit Unterbrochen werden. Die Dauer dieser Unterbrechungen wird hier angegeben. Die Einheit für den Wert sind Sekunden. Wenn bei einem Objekt-Item kein Wert angegeben ist, wird der in der Pluginkonfiguration angegebene Standardwert (suspend_time_default) verwendet.
 Der Parameter verwendet den [Datentyp AbValue](#der-datentyp-abvalue)
 
 ##Einstellungen zum Auslösen der Zustandsermittlung##
