@@ -873,7 +873,7 @@ Das AutoBlind Plugin stellt verschiedene vordefinierte Funktionen zur Verfügung
     
 ##Zufallszahl##
     
-    autoblind_eval.get_random_int(min=0,max=255)
+    autoblind_eval.get_random_int(min,max)
     
 Über "`min`" und "`max`" kann die kleinste/größte Nummer, die zurückgegeben werden soll, festgelegt werden. "`min`" und "`max`" können weggelassen werden, in diesem Fall sind die Vorgabewerte 0 für `min` und 255 für `max`.
 
