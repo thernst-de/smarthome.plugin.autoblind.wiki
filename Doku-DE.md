@@ -409,7 +409,7 @@ Alle Items unterhalb des Objekt-Items beschreiben Zustände des Objekts ("Zustan
         [[raffstore1]]
             [[[automatik]]]
                 [[[[rules]]]]
-                    [[[[Tag]]]]
+                    [[[[[Tag]]]]]
                         type = foo
                         name = Tag
                         as_name = eval: sh.eine_funktion()
@@ -472,21 +472,21 @@ Bedingungen und Aktionen beziehen sich überlicherweise auf Items. Diese Items m
                 [[[[rules]]]]
                     <Allgemeine Objektkonfiguration>
                    
-                    [[[[Tag]]]]
+                    [[[[[Tag]]]]]
                         type = foo
                         name = Tag
                         <Aktionen bei Zustand "Tag">
-                        [[[[[enter]]]]]
+                        [[[[[[enter]]]]]]
                             <Bedingungen>
-                        [[[[[leave]]]]]
+                        [[[[[[leave]]]]]]
                             <Bedingungen>
-                    [[[[Nacht]]]]
+                    [[[[[Nacht]]]]]
                         type = foo
                         name = Nacht
                         <Aktionen bei Zustand "Nacht">
-                        [[[[[enter_todark]]]]]
+                        [[[[[[enter_todark]]]]]]
                             <Bedingungen um den Zustand anzusteuern, wenn es zu dunkel ist>
-                        [[[[[enter_tolate]]]]]
+                        [[[[[[enter_tolate]]]]]]
                             <Bedingungen um den Zustand anzusteuern, wenn es zu spät ist>
 
 
