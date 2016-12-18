@@ -130,8 +130,8 @@ Nun kommt die Default-Konfiguration. Sie ist unabhängig von konkreten zu automa
                     [[[[[enter_stay]]]]]
                         # - wir bereits in "Suspend" sind
                         as_value_laststate = var:current.state_id
-                        # - die letzte Änderung des "Manuell"-Items höchstens 3600 Sekunden her ist
-                        as_agemax_manuell = 3600
+                        # - wir weniger 3600 Sekunden im Suspend-Zustand sind
+                        as_agemax_suspend = 3600
                         # - das "Suspend"-Item nicht von irgendwo anders auf "False" gesetzt wurde
                         as_value_suspend = True
                 
