@@ -1011,7 +1011,7 @@ Der Wert von "`Caller`" zeigt an, welche Funktionalität das Item geändert hat.
 
 * "`Init`": Initialisierung von smarthome.py. "`Source`" ist in der Regel leer
 * "`Visu`": Änderung über die Visualisierung (Visu-Plugin). "`Source`" beinhaltet die IP und den Port der Gegenstelle
-"`KNX`": Änderung über das KNX-Plugin. "`Source`" ist die physische Adresse des sendenden Geräts
+* "`KNX`": Änderung über das KNX-Plugin. "`Source`" ist die physische Adresse des sendenden Geräts
 
 Wenn "`as_manual_include`" oder "`as_manual_exclude`" angegeben sind, muss "`as_manual_invert`" nicht angegeben werden.
 
@@ -1026,6 +1026,20 @@ Wenn "`as_manual_include`" oder "`as_manual_exclude`" angegeben sind, muss "`as_
 
 Hier werden alle Änderungen der Items "beispiel.raffstore1.aufab", "beispiel.raffstore1.step", "beispiel.raffstore1.hoehe" und "beispiel.raffstore1.lamelle" als manuelle Betätigung gewertet, sofern Sie nicht durch das KNX-Gerät mit der physischen Adresse 1.1.42 (dem Jalousieaktor) oder durch die Initialisierung von smarthome.py erfolgt sind.
             
+__Erweitertes Logging für das Manuell-Item:__  
+Sofern im Manuell-Item die Attribute 'as_manual_include' bzw. 'as_manual_exclude' verwendet werden, ist auch hier eine Protokollierung mittels des erweiterten Loggings möglich. Dazu muss das Item, unter dem das Log geführt wird über das zusätzliche Attribut 'as_manual_logitem' angegeben werden. Hier wird man als Item in der Regel das Manuell-Item angeben:
+
+    [beispiel]
+        [[raffstore1]]
+            [[[automatik]]]
+                [[[[manuell]]]]
+                    type = bool
+                    name = Manuelle Bedienung                    
+                    eval_trigger = beispiel.raffstore1.aufab | beispiel.raffstore1.step | beispiel.raffstore1.hoehe | beispiel.raffstore1.lamelle
+                    as_manual_exclude = KNX:1.1.42 | Init:*
+                    as_manual_logitem = beispiel.raffstore1.automatik.manuell
+
+
 ###"Suspend"-Zustand###
 Der "Suspend"-Zustand geht allen anderen Zuständen bis auf den "Lock"-Zustand vor und wird deshalb als zweiter Zustand hinter dem "Lock"-Zustand definiert. Zudem muss eine Änderung des "Suspend"-Items und des "Manuell"-Items direkt eine Zustandsermittlung auslösen. Die beiden Items werden daher in die Liste der "`eval_trigger`" aufgenommen
 
