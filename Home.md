@@ -1,11 +1,9 @@
-# Willkommen beim smarthome.plugin.autoblind wiki!#
-[Go to english home page](https://github.com/i-am-offline/smarthome.plugin.autoblind/wiki/Home-English)
+# Autoblind - State Engine für smarthomeNG#
+Go to english home page (not yet available)
 
-##Wichtige Inhalte##
-[Dokumentation auf Deutsch](Doku-DE)
-[Vollständiges Beispiel](Example-DE).
+Das AutoBlind Plugin ist ein leistungsstarker Zustandsautomat für [smarthomeNG](https://github.com/smarthomeNG/smarthome). Über eine spezielle Item-Konfiguration könnnen Zustände definiert und mit flexiblen Bedingungen und vielfältigen Aktionen versehen werden.
 
-##Lösungen für konkrete Anwendungen##
-* [Gemeinsamer Trigger für mehrere Items](Gemeinsamer-Trigger-für-mehrere-Items)
-* [Status durchschalten](Status-durchschalten)
-* Lock und Suspend per Zustand (noch nicht fertig)
+##Inhalte##
+* [[Dokumentation auf Deutsch|Doku-De-Einstieg]] (mit [[vollständigem Beispiel|Doku-De-Vollstaendiges Beispiel]])
+* [[Lösungen für konkrete Anwendungen|Loesungen]]
+
