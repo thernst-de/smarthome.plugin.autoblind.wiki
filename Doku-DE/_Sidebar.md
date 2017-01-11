@@ -13,7 +13,10 @@
 * [[Vorgabezustände verwenden|Doku-De-Vorgabezustaende]]
 * [[Vordefinierte Funktionen|Doku-De-Vordefinierte-Funktionen]]
 * [[Variablen|Doku-De-Variablen]]
-* [[Zustände zum Sperren und zeitweisen Deaktivieren der Automatik|Doku-De-Zustaende-Sperren-und-Aussetzen]]
+* [[Besondere Zustände|Doku-De-BesondereZustaende]]
+  * [[Lock - Sperren der automatischen Zustandsermittlung|Doku-De-BesondereZustaende-Lock]]
+  * [[Suspend - Zeitweises der automatischen Zustandsermittlung nach manueller Bedienung|Doku-De-BesondereZustaende-Suspend]]
+    * [[Erweiterte Funktionen des "Manuell"-Items für den Suspend-Zustand|Doku-De-BesondereZustaende-Suspend-Manuell]]
 * [[Zusätzliche Kommandos für das CLI Plugin|Doku-De-CLI-Plugin]]
 * [[Vollständiges Beispiel|Doku-De-Vollstaendiges-Beispiel]]
 
