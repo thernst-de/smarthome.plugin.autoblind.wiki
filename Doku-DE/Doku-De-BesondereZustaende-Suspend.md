@@ -33,7 +33,11 @@ Das Attribut `as_manual_invert = true` veranlasst das AutoBlind-Plugin dabei, de
 Das Manuell-Item kann noch wesentlich komplexer ausgestaltet werden. Beispielsweise können Änderungen durch bestimmte Ereignisse ausgeschlossen werden. Details hierzu finden sich auf der Seite [[Erweiterte Funktionen des "Manuell"-Items für den Suspend-Zustand|Doku-De-BesondereZustaende-Suspend-Manuell]].
 
 ##Der Suspend-Zustand##
-Mit diesen beiden Items kann nun ein einfacher Suspend-Zustand definiert werden.
+Mit diesen beiden Items kann nun ein einfacher Suspend-Zustand definiert werden. Als Aktion im Suspend-Zustand wird dabei die Sonderaktion "suspend" verwendet. Diese hat zwei Parameter:
+
+    as_special_suspend = suspend:<Suspend-Item>,<Manuell-Item>
+    
+Der Suspend-Zustand sieht damit wie folgt aus:
 
     [[[[suspend]]]]
 	    type = foo
@@ -73,7 +77,7 @@ Mit diesen beiden Items kann nun ein einfacher Suspend-Zustand definiert werden.
             #Bedingung: Suspend-Item wurde nicht extern geändert
             as_value_suspend = True
 
-Bei der Zustandsermittlung die Reihenfolge der Definition der Zustände relevant. Da der Suspend-Zustand anderen Zuständen vorgehen sollte steht er üblicherweise sehr weit vorrne in der Reihenfolge. In der Regel wird der Suspend-Zustand in der Definition der zweite Zustand, nach dem [[Lock-Zustand|Docu-De-BesondereZustaende-Lock]] sein.
+Bei der Zustandsermittlung die Reihenfolge der Definition der Zustände relevant. Da der Suspend-Zustand anderen Zuständen vorgehen sollte steht er üblicherweise sehr weit vorrne in der Reihenfolge. In der Regel wird der Suspend-Zustand in der Definition der zweite Zustand, nach dem [[Lock-Zustand|Doku-De-BesondereZustaende-Lock]] sein.
 
 ##Komplettes Beispiel##
 Baut man die einzelnen Teile zusammen erhält man die folgende Konfiguration. 
@@ -102,7 +106,7 @@ Baut man die einzelnen Teile zusammen erhält man die folgende Konfiguration.
                 as_plugin = active
                 
                 # Sowohl das Manuell- als auch das Suspend-Item müssen eine Zustandsermittlung auslösen
-                eval_trigger = test.suspend.manuell |test.suspend.suspend
+                eval_trigger = test.suspend.manuell | test.suspend.suspend
                 				
                 #Items für Bedingungen und Aktionen zuweisen
                 as_item_suspend = test.suspend.suspend

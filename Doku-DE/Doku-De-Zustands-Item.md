@@ -58,7 +58,15 @@ __Wichtiger Hinweis zu Ausstiegsbedingungsgruppen:__
 Ausstiegsbedingungsgruppen verhindern das Verlassen von Zuständen in jedem Fall. Dadurch können ggf. auch wichtigere Zustände wie "Lock" oder "Suspend" nicht erreicht werden! Aus diesem Grund sollten Ausstiegsbedingungsgruppen nicht mehr verwendet werden. Die Unterstützung von Ausstiegsbedingungsgruppen wird in Kürze entfernt.
 
 ##Aktionen##
-Jeder Zustand kann eine beliebige Anzahl an Aktionen definieren. Sobald ein Zustand aktueller Zustand wird werden alle Aktionen des Zustands ausgeführt. Wenn der Zustand bei weiteren Neuberechnungen des aktuellen Zustand aktuell bleibt, werden die Aktionen unter bestimmten Bedingungen erneut ausgeführt. Details zu den Aktionen werden im Abschnitt [[Aktionen|Doku-De-Aktionen]] erläutert.
+Jeder Zustand kann eine beliebige Anzahl an Aktionen definieren. Sobald ein Zustand aktueller Zustand wird werden die Aktionen des Zustands ausgeführt. 
+Für die Aktionen gibt es vier Ereignisse, die festlegen, wann eine Aktion ausgeführt wird:
+
+* **on_enter**: Aktionen, die beim erstmaligen Aktivieren des Zustands ausgeführt werden
+* **on_stay**: Aktionen, die ausgeführt werden, wenn der Zustand zuvor bereits aktiv war und weiterhin aktiv bleibt.
+* **on_enter_or_stay**: Aktionen, die ausgeführt werden, wenn der Zustand aktiv ist, unabhängig davon, ob er bereits zuvor aktiv war oder nicht.
+* **on_leave**: Aktionen, die ausgeführt werden, direkt bevor ein anderer Zustand aktiv wird.
+
+ Details zu den Aktionen werden im Abschnitt [[Aktionen|Doku-De-Aktionen]] erläutert.
 
 ##Items##
 Bedingungen und Aktionen beziehen sich überlicherweise auf Items. Diese Items müssen auf Ebene des Objekt-Items über das Attribut "`as_item_<Bedingungsname/Aktionsname>`" bekannt gemacht werden.
