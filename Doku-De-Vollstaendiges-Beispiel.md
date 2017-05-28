@@ -151,7 +151,7 @@ Nun kommt die Default-Konfiguration. Sie ist unabhängig von konkreten zu automa
                     [[[[[enter]]]]]
                         # - das Flag "Helligkeit > 43kLux" seit mindestens 60 Sekunden gesetzt ist
                         as_value_brightnessGt43k = true
-                        as_minage_brightnessGt43k = 60
+                        as_agemin_brightnessGt43k = 60
                         # - die Sonnenhöhe mindestens 18° ist
                         as_min_sun_altitude = 18
                         # - die Sonne aus Richtung 130° bis 270° kommt
@@ -180,7 +180,7 @@ Nun kommt die Default-Konfiguration. Sie ist unabhängig von konkreten zu automa
                         as_value_laststate = var:current.state_id
                         # .... das Flag "Helligkeit > 25kLux" nicht (!) gesetzt ist, aber diese Änderung nicht mehr als 20 Minuten her ist
                         as_value_brightnessGt25k = false
-                        as_maxage_brightnessGt25k = 1200
+                        as_agemax_brightnessGt25k = 1200
                         # ... die Sonnenhöhe mindestens 18° ist
                         as_min_sun_altitude = 18
                         # ... die Sonne aus Richtung 130° bis 270° kommt
@@ -504,7 +504,7 @@ Der zweite Raffstore ist ein komplexeres Beispiel. Hier werden nicht nur die Vor
                             as_value_anwesend = true
                             # - das Flag "Helligkeit > 35kLux" seit mindestens 60 Sekunden gesetzt ist (also 8k Lux früher als in "enter")
                             as_value_brightnessGt35k = true
-                            as_minage_brightnessGt35k = 60
+                            as_agemin_brightnessGt35k = 60
                             # - die Sonnenhöhe mindestens 15° ist (also 3° früher als in "enter")
                             as_min_sun_altitude = 15
                             # - die Sonne aus Richtung 110° bis 270° kommt (also 20° früher als in "enter"
@@ -533,7 +533,7 @@ Der zweite Raffstore ist ein komplexeres Beispiel. Hier werden nicht nur die Vor
                             as_value_laststate = var:current.state_id
                             # .... das Flag "Helligkeit > 20kLux" nicht (!) gesetzt ist, aber diese Änderung nicht mehr als 20 Minuten her ist
                             as_value_brightnessGt20k = false
-                            as_maxage_brightnessGt20k = 1200
+                            as_agemax_brightnessGt20k = 1200
                             # ... die Sonnenhöhe mindestens 15° ist (Übernahme aus "enter_anwesend")
                             as_min_sun_altitude = 15
                             # ... die Sonne aus Richtung 110° bis 270° kommt (Übernahme aus "enter_anwesend")
