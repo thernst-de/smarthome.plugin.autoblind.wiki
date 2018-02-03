@@ -1,4 +1,4 @@
-##Inhalt##
+### Inhalt
 * [[Einstieg|Doku-De-Einstieg]]
 * [[Installation|Doku-De-Installation]]
 * Grundsätzliches
