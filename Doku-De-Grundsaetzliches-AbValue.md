@@ -1,4 +1,4 @@
-#Der Datentyp "AbValue"#
+# Der Datentyp "AbValue"
 Für viele Attribute im Bereich der Bedingungen und Aktionen wird der Plugin-eigene Datentyp "AbValue" verwendet. Dieser Datentyp ermöglicht die Angabe von Werten auf drei Arten:
 
 - Als statischer Wert:  
@@ -15,7 +15,7 @@ Für viele Attribute im Bereich der Bedingungen und Aktionen wird der Plugin-eig
  
 Attribute, die diesen Datentyp verwenden sind entsprechend gekennzeichnet.
 
-##Beispiele##
+## Beispiele
 
 __Angabe des Wertes "100":__
 
