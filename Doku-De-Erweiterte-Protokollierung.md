@@ -1,4 +1,4 @@
-#Erweiterte Protokollierung#
+# Erweiterte Protokollierung
 Die Suche nach Problemen mit den Bedingungsgruppen des AutoBlind Plugins mit Hilfe des normalen smarthomeNG Protokolls ist problematisch, da dort im Info/Debug-Modusl viele andere Meldungen in das Log geschrieben werden. Daher wurde im Plugin eine erweiterte Protokollierung integriert.
 
 Die erweiterte Protokollierung schreibt eine separate Protokolldatei pro Tag und Objekt. Dies ist besonders nützlich wenn der/die Mitbewohner(in) Freitags Abends beiläufig erwähnt, dass "die Jalousien im Kinderzimmer am Montag irgendwie seltsam gefahren sind".  Sofern die erweiterte Protokollierung aktiv ist, kann man nun in der Protokolldatei des Kinderzimmers von Montag schauen wie (log_level "Info") und warum (log_level "Debug") die Jalousien angesteuert wurden.
