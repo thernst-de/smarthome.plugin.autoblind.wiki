@@ -1,22 +1,22 @@
-#Die Grundkonfiguration für eine Automatik: Das Objekt-Item#
+# Die Grundkonfiguration für eine Automatik: Das Objekt-Item
 Für jedes Objekt, dass mit dem AutoBlind Plugin gesteuert werden soll, ist ein Item erforderlich, dass alle Konfigurationsdaten für dieses Objekt enthält. Dieses Item wird aus "Objekt-Item" bezeichnet.
 Es können beliebig viele Objekt-Items und damit beliebig viele Automatiken angelegt werden.
 
-##Grundlegende Einstellungen##
+## Grundlegende Einstellungen
 Über die folgenden Attribute werden die grundlegenden Einstellungen für eine Automatik festgelegt
 
-    [beispiel]
-        [[raffstore1]]
-            [[[automatik]]]
-                [[[[rules]]]]
-                    type = bool
-                    name = Automatik Raffstore 1
-                    as_plugin = active
-                    as_startup_delay = 30
-                    as_laststate_item_id = beispiel.raffstore1.automatik.state_id
-                    as_laststate_item_name = beispiel.raffstore1.automatik.state_name
-                    as_repeat_actions = true
-                    as_suspend_time = 7200
+    beispiel:
+        raffstore1:
+            automatik:
+                rules:
+                    type: bool
+                    name: Automatik Raffstore 1
+                    as_plugin: active
+                    as_startup_delay: 30
+                    as_laststate_item_id: beispiel.raffstore1.automatik.state_id
+                    as_laststate_item_name: beispiel.raffstore1.automatik.state_name
+                    as_repeat_actions: true
+                    as_suspend_time: 7200
 
 __type (obligatorisch):__  
 _Datentp des Items_  
@@ -47,14 +47,14 @@ In das hier angegebene Item wird die Id des aktuellen Zustands abgelegt. Das Ite
 
 Sofern verwendet, sollte das Item für "`as_laststate_item_id`" wie folgt definiert werden
 
-    [beispiel]
-        [[raffstore1]]
-            [[[automatik]]]
-                [[[[state_id]]]]
-                    type = str
-                    name = Id des aktuellen Zustands
-                    visu_acl = r
-                    cache = yes
+    beispiel:
+        raffstore1:
+            automatik:
+                state_id:
+                    type: str
+                    name: Id des aktuellen Zustands
+                    visu_acl: r
+                    cache: yes
 
 __as_laststate_item_name (optional):__  
 _Id des Items, in dem der Name des aktuellen Zustands abgelegt wird_
@@ -63,14 +63,14 @@ In das hier angegebene Item wird der Name des aktuellen Zustands abgelegt. Das I
 
 Sofern verwendet, sollte das Item für "`as_laststate_item_name`" wie folgt definiert werden
 
-    [beispiel]
-        [[raffstore1]]
-            [[[automatik]]]
-                [[[[state_name]]]]
-                    type = str
-                    name = Name des aktuellen Zustands
-                    visu_acl = r
-                    cache = yes
+    beispiel:
+        raffstore1:
+            automatik:
+                state_name:
+                    type: str
+                    name: Name des aktuellen Zustands
+                    visu_acl: r
+                    cache: yes
 
 __as_repeat_actions (optional):__  
 _Wiederholen der Aktionen bei unverändertem Zustand_
@@ -88,14 +88,14 @@ Der Parameter verwendet den [[Datentyp AbValue|Doku-De-Grundsaetzliches-AbValue]
 ##Einstellungen zum Auslösen der Zustandsermittlung##
 Eine Neuermittlung des aktuellen Zustands wird jedesmal durchgeführt, wenn ein Wert für das Objekt-Item geschrieben wird. Somit können die Standardmöglichkeiten von smarthomeNG wie "`cycle`", "`crontab`" und "`eval_trigger`" verwendet werden, um die Neuermittlung des aktuellen Zustands auszulösen. 
 
-    [beispiel]
-        [[rafffstore2]]
-            [[[automatik]]]
-                [[[[rules]]]]
+    beispiel:
+        rafffstore2:
+            automatik:
+                rules:
                     <...>
-                    cycle = 300
-                    crontab = 0 5 * * | 0 6 * * 
-                    eval_trigger = beispiel.trigger.raffstore | beispiel.raffstore2.automatik.anwesenheit
+                    cycle: 300
+                    crontab: 0 5 * * | 0 6 * * 
+                    eval_trigger: beispiel.trigger.raffstore | beispiel.raffstore2.automatik.anwesenheit
 
 Details zu diesen Attributen können der [smarthomeNG Dokumentation](https://github.com/smarthomeNG/smarthome/wiki/Items) entnommen werden.
 
