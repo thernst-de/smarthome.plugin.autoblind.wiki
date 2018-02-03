@@ -1,15 +1,15 @@
-#Zustände: Das Zustands-Item#
+# Zustände: Das Zustands-Item
 Alle Items unterhalb des Objekt-Items beschreiben Zustände des Objekts ("Zustands-Item"). Die Ids der Zustands-Items sind beliebig. Sie werden als Werte für das über "`as_laststate_item_id`" angegebene Item verwendet um den aktuellen Zustand abzulegen.
 
 
-    [beispiel]
-        [[raffstore1]]
-            [[[automatik]]]
-                [[[[rules]]]]
-                    [[[[[Tag]]]]]
-                        type = foo
-                        name = Tag
-                        as_name = eval: sh.eine_funktion()
+    beispiel:
+        raffstore1:
+            automatik:
+                rules:
+                    Tag:
+                        type: foo
+                        name: Tag
+                        as_name: eval: sh.eine_funktion()
         
 
 __type (obligatorisch):__  
@@ -28,19 +28,10 @@ _Ermittlung des Namens des Zustands_
 Über das Attribut "`as_name`" kann der im Attribut "`name`" überschrieben werden. Dies wirkt sich jedoch nur auf den Wert aus, der in das über "`as_laststate_item_name`" angegebene Item geschrieben wird. Im Protokoll wird immer der über das Attribut "`name`" angegebene Wert verwendet.  
 Der Parameter verwendet den [[Datentyp AbValue|Doku-De-Grundsaetzliches-AbValue]]
 
-##Bedingungsgruppen##
-Jeder Zustand kann eine beliebige Anzahl von Bedingungsgruppen haben. Es gibt zwei Typen von Bedingungsgruppen
-- **Einstiegsbedingungsgruppen**: Bedingungsgruppen die geprüft werden, wenn der aktuelle Status neu ermittelt wird.
-- **Ausstiegsbedingungsgruppen**: Bedingungsgruppen die geprüft werden um zu ermitteln, ob er aktuelle Status verlassen werden darf.
+## Bedingungsgruppen
+Jeder Zustand kann eine beliebige Anzahl von Bedingungsgruppen haben. Jede Bedingungsgruppe definiert ein Set an Bedingungen das überprüft wird, wenn der aktuelle Status neu ermittelt wird. Sobald die Bedingungen einer Bedingungsgruppe vollständig erfüllt sind, kann der Status aktiv werden.
 
-_*WICHTIGER HINWEIS*_: Ausstiegsbedingungegrupppen sollten nicht mehr verwendet werden. Diese Funktionalität wird in Kürze entfernt.
-
-Jede Bedingungsgruppe wird durch ein Item ("Bedingungsgruppen-Item") unterhalb des Zustands-Items abgebildet. Ob ein Bedingungsgruppen-Item eine Einstiegs- oder Ausstiegsbedingung definiert, wird über die Id des Items festgelegt:
-
-- Wenn die Id des Items "enter" ist oder mit "enter_" beginnt handelt es sich um eine Einstiegsbedingungsgruppe. 
-- Wenn die Id des Bedingungsgruppen-Items "leave" ist oder mit "leave_" beginnt, handelt es sich um eine Ausstiegsbedingungsgruppe.
-
-Eine Bedingungsgruppe kann beliebig viele Bedingungen umfassen. Bedingungen werden als Attribute im Bedingungsgruppen-Item definiert. Details zu den Bedingungen werden im Abschnitt [[Bedingungen|Doku-De-Bedingungen]] erläutert.
+Jede Bedingungsgruppe wird durch ein Item ("Bedingungsgruppen-Item") unterhalb des Zustands-Items abgebildet. Eine Bedingungsgruppe kann beliebig viele Bedingungen umfassen. Bedingungen werden als Attribute im Bedingungsgruppen-Item definiert. Details zu den Bedingungen werden im Abschnitt [[Bedingungen|Doku-De-Bedingungen]] erläutert.
 
 Die folgenden Regeln kommen zur Anwendung:
 
@@ -48,16 +39,11 @@ Die folgenden Regeln kommen zur Anwendung:
 
 - Eine einzelne Bedingungsgruppe ist erfüllt, wenn alle Bedingungen, die in der Bedingungsgruppe definiert sind, erfüllt sind (UND-Verknüpfung). Einschränkungen, die in der Bedingungsgruppe nicht definiert sind, werden nicht geprüft.
 
-- Ein Zustand kann verlassen werden, wenn eine beliebige der definierten Ausstiegsbedingungsgruppen des Zustands erfüllt ist. Die Prüfung ist mit der ersten erfüllten Ausstiegsbedingungsgruppe beendet (ODER-Verknüpfung). Wenn keine Ausstiegsbedingungsgruppe definiert ist, kann der Zustand immer verlassen werden.
+- Ein Zustand kann aktueller Zustand werden, wenn eine beliebige der definierten Bedingungsgruppen des Zustands erfüllt ist. Die Prüfung ist mit der ersten erfüllten Bedingungsgruppe beendet (ODER-Verknüpfung). 
 
-- Ein Zustand kann aktueller Zustand werden, wenn eine beliebige der definierten Einstiegsbedingungsgruppen des Zustands erfüllt ist. Die Prüfung ist mit der ersten erfüllten Einstiegsbedingungsgruppe beendet (ODER-Verknüpfung). Wenn keine Einstiegsbedingungsgruppe definiert ist, kann der Zustand immer aktueller Zustand werden.
+- Ein Zustand der keine Bedingungsgruppen hat kann immer aktueller Zustand werden. Solch ein Zustand kann als Default-Zustand am Ende der Zustände definiert werden.
 
-- Ein Zustand der weder Einstiegs- noch Ausstiegsbedingungsgruppen hat kann immer aktueller Zustand werden und immer verlassen werden. Solch ein Zustand kann als Default-Zustand am Ende der Zustände definiert werden.
-
-__Wichtiger Hinweis zu Ausstiegsbedingungsgruppen:__   
-Ausstiegsbedingungsgruppen verhindern das Verlassen von Zuständen in jedem Fall. Dadurch können ggf. auch wichtigere Zustände wie "Lock" oder "Suspend" nicht erreicht werden! Aus diesem Grund sollten Ausstiegsbedingungsgruppen nicht mehr verwendet werden. Die Unterstützung von Ausstiegsbedingungsgruppen wird in Kürze entfernt.
-
-##Aktionen##
+## Aktionen
 Jeder Zustand kann eine beliebige Anzahl an Aktionen definieren. Sobald ein Zustand aktueller Zustand wird werden die Aktionen des Zustands ausgeführt. 
 Für die Aktionen gibt es vier Ereignisse, die festlegen, wann eine Aktion ausgeführt wird:
 
@@ -68,32 +54,30 @@ Für die Aktionen gibt es vier Ereignisse, die festlegen, wann eine Aktion ausge
 
  Details zu den Aktionen werden im Abschnitt [[Aktionen|Doku-De-Aktionen]] erläutert.
 
-##Items##
+## Items
 Bedingungen und Aktionen beziehen sich überlicherweise auf Items. Diese Items müssen auf Ebene des Objekt-Items über das Attribut "`as_item_<Bedingungsname/Aktionsname>`" bekannt gemacht werden.
 
-##Beispiel##
+## Beispiel
 
-    [beispiel]
-        [[raffstore1]]
-            [[[automatik]]]
-                [[[[rules]]]]
+    beispiel:
+        raffstore1:
+            automatik:
+                rules:
                     <Allgemeine Objektkonfiguration>
                    
-                    [[[[[Tag]]]]]
-                        type = foo
-                        name = Tag
+                    Tag:
+                        type: foo
+                        name: Tag
                         <Aktionen bei Zustand "Tag">
-                        [[[[[[enter]]]]]]
+                        enter:
                             <Bedingungen>
-                        [[[[[[leave]]]]]]
-                            <Bedingungen>
-                    [[[[[Nacht]]]]]
-                        type = foo
-                        name = Nacht
+                    Nacht:
+                        type: foo
+                        name: Nacht
                         <Aktionen bei Zustand "Nacht">
-                        [[[[[[enter_todark]]]]]]
+                        enter_todark:
                             <Bedingungen um den Zustand anzusteuern, wenn es zu dunkel ist>
-                        [[[[[[enter_tolate]]]]]]
+                        enter_tolate:
                             <Bedingungen um den Zustand anzusteuern, wenn es zu spät ist>
 
 
@@ -112,6 +96,3 @@ _Neue statische Werte für die Items die über "`as_item_height`" und "`as_item_
 
 __Untergeordnete Items  "`enter`", "`enter_todark`" und "`enter_tolate`":__  
 _Bedingungsgruppen die erfüllt sein müssen, damit ein Zustand aktueller Zustand werden kann_  
-
-__Untergeordnete Items "`leave`" (oder "`leave_<name>`"):__  
-_Bedingungsgruppen die erfüllt sein müssen, damit ein Zustand verlassen werden kann, wenn er aktueller Zustand ist_  
