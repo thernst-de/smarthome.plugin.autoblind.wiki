@@ -1,4 +1,4 @@
-#Variablen#
+# Variablen
 Mit dem [[Datentyp AbValue|Doku-De-Grundsaetzliches-AbValue]] kann auf Variablen des Plugins zugegriffen werden. Derzeit stehen folgende Variablen zur Verfügung:
 
 __item.suspend_time:__  
