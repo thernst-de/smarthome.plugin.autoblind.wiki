@@ -1,34 +1,34 @@
-#Aktionen - Einzelvariante #
+# Aktionen - Einzelvariante
 Bei der Einzelvariante zur Definition von Aktionen werden alle Parameter einer Aktion in separaten Attributen definiert. Über den gemeinsamen Aktionsnamen gehören die Attribute einer Aktion zusammen.
 
 Ähnlich wie Bedingungen benötigen auch Aktionen einen Namen. Der Name ist auch hier beliebig und wird lediglich in der Benennung der Attribute verwendet. Die Namen aller Attribute, die zu einer Bedingung gehören, folgen dem Muster "`as_<Funktion>_<Aktionsname>`".
 
-##Aktion: Item auf einen Wert setzen##
+## Aktion: Item auf einen Wert setzen
 
         as_set_<Aktionsname>
   
 Das Item, dass verändert werden soll, muss auf Ebene des Objekt-Items über das Attribut "`as_item_<Aktionsname>`" angegeben werden. 
 
-Das Attribut "`as_set_<Aktionsname>`" nutzt den [[Datentyp AbValue|Doku-De-Grundsaetzlichess-AbValue]]. Der Wert, auf den das Item gesezt wird kann dadurch als statischer Wert, als Wert eines Items oder als Ergebnis der Ausführung einer Funktion festgelegt werden.
+Das Attribut "`as_set_<Aktionsname>`" nutzt den [[Datentyp AbValue|Doku-De-Grundsaetzliches-AbValue]]. Der Wert, auf den das Item gesezt wird kann dadurch als statischer Wert, als Wert eines Items oder als Ergebnis der Ausführung einer Funktion festgelegt werden.
 
 **Minimumabweichung:**
 Es ist möglich eine Minimumabweichung für Änderungen zu definieren. Wenn die Differenz zwischen dem aktuellen Wert des Items und dem ermittelten neuen Wert kleiner ist als die festgelegte Minimumabweichung wird keine Änderung vorgenommen. Die Minimumabweichung wird über das Attribut "`as_mindelta_<Aktionsname>`" auf der Ebene des Objekt-Items festgelegt. Auch hier wird der [[Datentyp AbValue|Doku-De-Grundsaetzliches-AbValue]] verwendet.
 
-##Aktion: Item zwangsweise auf einen Wert setzen##
+## Aktion: Item zwangsweise auf einen Wert setzen
 
         as_force_<Aktionsname>
   
 Diese Aktion funktioniert analog zu `as_set_<Aktionsname>`. Einziger Unterschied ist, dass die Wertänderung erzwungen wird: Wenn das Item bereits den zu setzenden Wert hat, dann ändert smarthomeNG das Item nicht. Selbst wenn beim Item das Attribut `enforce_updates = yes` gesetzt ist, wird zwar der Wert neu gesetzt, der von smarthomeNG Änderungszeit nicht neu gesetzt. Mit dem Attribut `as_force_<Aktionsname>` wird das Plugin den Wert des Items bei Bedarf zuerst auf einen anderen Wert ändern und dann auf dem Zielwert setzen. Damit erfolgt auf jeden Fall eine Wertänderung (ggf. sogar zwei) mit allen damit in Zusammenhang stehenden Änderungen (eval's, Aktualisierung der Änderungszeiten, etc).
 
 
-##Aktion: Ausführen einer Funktion##
+## Aktion: Ausführen einer Funktion
 
-        as_run_<Aktionsname> = eval:(Funktion)
+        as_run_<Aktionsname>: eval:(Funktion)
 
 Die Angabe ist vergleichbar mit dem Ausführen einer Funktion zur Ermittlung des Werts für ein Item, hier wird jedoch kein Item benötigt. Außerdem wird der Rückgabewert der Funktion ignoriert.
 
  
-##Aktion: Auslösen einer Logikausführung##
+## Aktion: Auslösen einer Logikausführung
 
         as_trigger_<Aktionsname>
 
@@ -36,9 +36,9 @@ Um beim Auslösen einen Wert an die Logik zu übergeben, kann dieser Wert im Att
 
 __Beispiel:__
 
-        as_trigger_<Aktionsname> = meineLogik:Zu übergebender Wert
+        as_trigger_<Aktionsname>: meineLogik:Zu übergebender Wert
         
-##Aktion: Alle Items, die ein bestimmtes Attribut haben, auf den Wert dieses Attributs setzen##
+## Aktion: Alle Items, die ein bestimmtes Attribut haben, auf den Wert dieses Attributs setzen
 
         as_byattr_<Aktionsname>
         
@@ -46,43 +46,43 @@ Mit diesem Attribut wird der Name eines anderen (beliebigen) Attributs angegeben
 
 __Beispiel:__
 
-        as_byattr_<Aktionsname> = mein_eigenes_Attribut
+        as_byattr_<Aktionsname>: mein_eigenes_Attribut
         
 sucht alle Items heraus, bei denen das Attribut "`mein_eigenes_Attribut`" angegeben ist. 
 Ein Item
 
-        [dummy1]
-            type = num
-            mein_eigenes_Attribut = 42
+        dummy:
+            type: num
+            mein_eigenes_Attribut: 42
            
 wird dann auf "`42`" gesetzt.  
 Ein anderes Item
 
-        [dummy2]
-            type = str
-            mein_eigenes_Attribut = Rums
+        dummy2:
+            type: str
+            mein_eigenes_Attribut: Rums
            
 wird gleichzeitig auf "`Rums`" gesetzt.
 
-##Aktion: Sondervorgänge##
+## Aktion: Sondervorgänge
 
-        as_special_<Aktionsname> = (Sondervorgang)
+        as_special_<Aktionsname>: (Sondervorgang)
 
 Für bestimmte Sondervorgänge sind besondere Aktionen im Plugin definiert (z. B. für das Suspend). Diese werden jedoch nicht hier erläutert, sondern an den Stellen, andenen Sie verwendet werden.
 
-##Verzögertes Ausführen einer Aktion##
+## Verzögertes Ausführen einer Aktion
 
         as_delay_<Aktionsname>
         
 Über das Attribut wird die Verzögerung angegeben, nach der die Aktion ausgeführt werden soll. Die Angabe erfolgt in Sekunden oder mit dem Suffix "m" in Minuten.
 
-        as_delay_<Aktionsname> = 30         --> 30 Sekunden
-        as_delay_<Aktionsname> = 30m        --> 30 Minuten
+        as_delay_<Aktionsname>: 30         --> 30 Sekunden
+        as_delay_<Aktionsname>: 30m        --> 30 Minuten
 
 Der Timer zur Ausführung der Aktion nach der angegebenen Verzögerung wird entfernt, wenn eine gleichartike Aktion ausgeführt werden soll (egal ob verzögert oder nicht). Wenn also die Verzögerung größer als der "`cycle`" ist, wird die Aktion nie durchgeführt werden, es sei denn die Aktion soll nur einmalig ausgeführt werden.  
 Das Attribut "`as_delay_<Aktionsname>`" verwendet den [[Datentyp AbValue|Doku-De-Grundsaetzliches-AbValue]]
 
-##Festlegen der Ausführungsreihenfolge von Aktionen##
+## Festlegen der Ausführungsreihenfolge von Aktionen
 
         as_order_<Aktionsname>
         
@@ -96,15 +96,15 @@ Das Attribut "`as_order_<Aktionsname>`" verwendet den [[Datentyp AbValue|Doku-De
 
 __Beispiel zur Ausführungsreihenfolge:__
 
-    [beispiel]
-        [[automatik]]
-            [[[rules]]]
+    beispiel:
+        automatik:
+            rules:
                 <...>
-                [[[[Zustand1]]]]
-                    as_order_aktion1 = 3
-                    as_order_aktion2 = 2
-                    as_order_aktion3 = 1
-                    as_order_aktion4 = 2
+                Zustand1:
+                    as_order_aktion1: 3
+                    as_order_aktion2: 2
+                    as_order_aktion3: 1
+                    as_order_aktion4: 2
 
 Die Reihenfolge der Aktionen hier wird wie folgt sein:
 
@@ -119,34 +119,34 @@ Ist zusätzlich eine aktion5 definiert, die keine Reihenfolge festgelegt hat, wi
 3. aktion 1
 
 
-##Beispiel zu Aktionen##
+## Beispiel zu Aktionen
 
-    [beispiel]
-        [[raffstore]]
-            [[[automatik]]]
-                [[[[rules]]]]
+    beispiel:
+        raffstore:
+            automatik:
+                rules:
                     <...>
-                    as_item_height = beispiel.raffstore1.hoehe
-                    as_mindelta_height = 10
-                    as_item_lamella = beispiel.raffstore1.lamelle
-                    as_mindelta_lamella = 5
-                    [[[[[Daemmerung]]]]]
+                    as_item_height: beispiel.raffstore1.hoehe
+                    as_mindelta_height: 10
+                    as_item_lamella: beispiel.raffstore1.lamelle
+                    as_mindelta_lamella: 5
+                    Daemmerung:
                         <...>
-                        as_set_height = value:100
-                        as_set_lamella = value:25
+                        as_set_height: value:100
+                        as_set_lamella: value:25
                         <...>
-                    [[[[[Nacht]]]]]
+                    Nacht:
                         <...>
-                        as_set_height = value:100
-                        as_set_lamella = value:0
+                        as_set_height: value:100
+                        as_set_lamella: value:0
                         <...>
-                    [[[[[Nachfuehren]]]]]
+                    Nachfuehren:
                         <...>
-                        as_set_height = value:100
-                        as_set_lamella = eval:autoblind_eval.sun_tracking()
+                        as_set_height: value:100
+                        as_set_lamella: eval:autoblind_eval.sun_tracking()
                         <...>
-                    [[[[[Sonder]]]]]
+                    Sonder:
                         <...>
-                        as_trigger_logic1 = myLogic:42
-                        as_delay_logic1 = 10
+                        as_trigger_logic1: myLogic:42
+                        as_delay_logic1: 10
                         <...>
