@@ -1,4 +1,4 @@
-#Aktionen#
+# Aktionen
 
 Im Moment gibt es vier Arten von Aktionen, die ausgeführt werden können:
 
@@ -9,10 +9,10 @@ Im Moment gibt es vier Arten von Aktionen, die ausgeführt werden können:
 
 Aktionen können auch verzögert ausgeführt werden, zudem kann bei Bedarf die Ausführungsreihenfolge von Aktionen definiert werden.
 
-##Ausführungszeitpunkt##
+## Ausführungszeitpunkt
 Aktionen können zu unterschiedlichen Zeitpunkten ausgeführt werden. Details finden sich unter bei den [[Ausführungszeitpunkten|Doku-De-Aktionen-Zeitpunkt]].
 
-##Angabe von Aktionen##
+## Angabe von Aktionen
 
 Ähnlich wie Bedingungen benötigen auch Aktionen einen Namen. Der Name ist auch hier beliebig und wird lediglich in der Benennung der Attribute verwendet.  
 
