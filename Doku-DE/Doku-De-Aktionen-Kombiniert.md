@@ -28,6 +28,15 @@ Die Angabe erfolgt in Sekunden oder mit dem Suffix "m" in Minuten.
 Der Timer zur Ausführung der Aktion nach der angegebenen Verzögerung wird entfernt, wenn eine gleichartike Aktion ausgeführt werden soll (egal ob verzögert oder nicht). Wenn also die Verzögerung größer als der "`cycle`" ist, wird die Aktion nie durchgeführt werden, es sei denn die Aktion soll nur einmalig ausgeführt werden.  
 Für den Wert von `<delay>` wird der [[Datentyp AbValue|Doku-De-Grundsaetzliches-AbValue]] verwendet.
 
+## repeat: `<repeat>`
+
+        as_repeat_<Aktionsname>
+        
+Über das Attribut wird unabhängig vom globalen Setting für das Autoblind Item festgelegt, ob eine Aktion auch beim erneuten Eintritt in den Status ausgeführt wird oder nicht.
+
+        as_delay_<Aktionsname>: True    # Aktion wird bei jedem Mal aufs neue ausgeführt
+        as_delay_<Aktionsname>: False   # Aktion wird nur beim ersten Eintritt in den Status ausgeführt
+
 ## order: `<order>`
 Die Reihenfolge, in der die Aktionen ausgeführt werden, ist nicht zwingend die Reihenfolge in der die Attribute definiert sind. In den meisten Fällen ist dies kein Problem da die Aktionen voneinander unabhängig sind und daher in beliebiger Reihenfolge ausgeführt werden können. In Einzelfällen kann es jedoch erforderlich sein, mehrere Aktionen in einer bestimmten Reihenfolge auszuführen. Dies kann über den Parameter `order: <order>` erfolgen. Mit diesem Attribut wird der Aktion eine Zahl zugewiesen. Aktionen werden in aufsteigender Reihenfolge der zugewiesenen Zahlen ausgeführt.
 
