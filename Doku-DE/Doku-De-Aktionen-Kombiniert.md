@@ -1,8 +1,17 @@
 # Aktionen - Kombinierte Variante
 Bei der kombinierten Variante zur Definition von Aktionen werden alle Parameter einer Aktion in einem Attribut definiert. Über den Aktionsnamen werden lediglich eventuelle Items zugeordnet.
-Die einzelnen Parameter werden in der Listenschreibweise mit dem Zeichen `|` getrennt aufgelistet:
+Die einzelnen Parameter werden bei conf-Files in der Listenschreibweise mit dem Zeichen `|` getrennt aufgelistet:
 
-     as_action_<Aktionsname>: function: <func> | (evtl. Detailparameter zur Funktion) | delay: <delay> | order: <order>
+     as_action_<Aktionsname>: function: <func> | (evtl. Detailparameter zur Funktion) | delay: <delay> | order: <order> | repeat: <repeat>
+
+Bei yaml Files werden die Parameter mittels Aufzählungszeichen "-" untereinander definiert:
+
+     as_action_<Aktionsname>: 
+        - function: <func>
+        - Detailparameter der Funktion, z.B. "to: .."
+        - delay: <delay>
+        - order: <order>
+        - repeat: <repeat>
 
 Die Parameter haben dabei folgende Bedeutung:
 
