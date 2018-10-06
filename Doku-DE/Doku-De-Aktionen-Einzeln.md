@@ -82,6 +82,15 @@ Für bestimmte Sondervorgänge sind besondere Aktionen im Plugin definiert (z. B
 Der Timer zur Ausführung der Aktion nach der angegebenen Verzögerung wird entfernt, wenn eine gleichartike Aktion ausgeführt werden soll (egal ob verzögert oder nicht). Wenn also die Verzögerung größer als der "`cycle`" ist, wird die Aktion nie durchgeführt werden, es sei denn die Aktion soll nur einmalig ausgeführt werden.  
 Das Attribut "`as_delay_<Aktionsname>`" verwendet den [[Datentyp AbValue|Doku-De-Grundsaetzliches-AbValue]]
 
+## Wiederholen einer Aktion
+
+        as_repeat_<Aktionsname>
+        
+Über das Attribut wird unabhängig vom globalen Setting für das Autoblind Item festgelegt, ob eine Aktion auch beim erneuten Eintritt in den Status ausgeführt wird oder nicht.
+
+        as_delay_<Aktionsname>: True    # Aktion wird bei jedem Mal aufs neue ausgeführt
+        as_delay_<Aktionsname>: False   # Aktion wird nur beim ersten Eintritt in den Status ausgeführt
+
 ## Festlegen der Ausführungsreihenfolge von Aktionen
 
         as_order_<Aktionsname>
