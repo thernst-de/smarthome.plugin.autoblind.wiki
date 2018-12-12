@@ -29,25 +29,25 @@ Zuerst benötigen wir ein paar Items, die nachher als Bedingungen abgeprüft wer
 
                 gt43k:
                     type: bool
-                    name: Flag: Helligkeit größer als 43 kLux
+                    name: Flag Helligkeit größer als 43 kLux
                     eval: sh.beispiel.wetterstation.helligkeit() > 43000
                     eval_trigger beispiel.wetterstation.helligkeit
                 
                 gt35k:
                     type: bool
-                    name: Flag: Helligkeit größer als 35 kLux
+                    name: Flag Helligkeit größer als 35 kLux
                     eval: sh.beispiel.wetterstation.helligkeit() > 35000
                     eval_trigger beispiel.wetterstation.helligkeit
                 
                 gt25k:
                     type: bool
-                    name: Flag: Helligkeit größer als 25 kLux
+                    name: Flag Helligkeit größer als 25 kLux
                     eval: sh.beispiel.wetterstation.helligkeit() > 25000
                     eval_trigger beispiel.wetterstation.helligkeit
                 
                 gt20k:
                     type: bool
-                    name: Flag: Helligkeit größer als 20 kLux
+                    name: Flag Helligkeit größer als 20 kLux
                     eval: sh.beispiel.wetterstation.helligkeit() > 20000
                     eval_trigger beispiel.wetterstation.helligkeit
             
@@ -226,8 +226,8 @@ Nun kommt die Default-Konfiguration. Sie ist unabhängig von konkreten zu automa
                     # Einstieg in "Nacht": Wenn 
                     enter:
                         # - es zwischen 16:00 und 08:00 Uhr ist
-                        as_min_time: 08:00
-                        as_max_time: 16:00
+                        as_min_time: '08:00'
+                        as_max_time: '16:00'
                         as_negate_time: True
                         # - die Helligkeit höchstens 90 Lux beträgt
                         as_max_brightness: 90
@@ -250,8 +250,8 @@ Nun kommt die Default-Konfiguration. Sie ist unabhängig von konkreten zu automa
                         as_min_brightness: 90
                         as_max_brightness: 250
                         # - es zwischen 00:00 und 12:00 Uhr ist
-                        as_min_time: 00:00
-                        as_max_time: 12:00
+                        as_min_time: '00:00'
+                        as_max_time: '12:00'
                         
                 # Zustand "Abends"
                 Abends:
@@ -271,8 +271,8 @@ Nun kommt die Default-Konfiguration. Sie ist unabhängig von konkreten zu automa
                         as_min_brightness: 90
                         as_max_brightness: 250
                         # - es zwischen 12:00 und 24:00 Uhr ist
-                        as_min_time: 12:00
-                        as_max_time: 24:00
+                        as_min_time: '12:00'
+                        as_max_time: '24:00'
                         # Anmerkung: "24:00" ist eigentlich eine ungültige Zeit. Sie wird aber automatisch zu 23:59:59 umgewandelt
                     
                 # Zustand "Tag"   
@@ -290,8 +290,8 @@ Nun kommt die Default-Konfiguration. Sie ist unabhängig von konkreten zu automa
                     # Einstieg in "Tag": Wenn 
                     enter:
                         # - es zwischen 06:30 und 21:30 Uhr ist
-                        as_min_time: 06:30
-                        as_max_time: 21:30
+                        as_min_time: '06:30'
+                        as_max_time: '21:30'
     
 ## Automatisierung Raffstore 1
 
@@ -564,8 +564,8 @@ Der zweite Raffstore ist ein komplexeres Beispiel. Hier werden nicht nur die Vor
                         enter_schlafenszeit_woche:
                             # Einstieg in "Nacht": Wenn 
                             # - es zwischen 21:00 und 07:00 Uhr ist
-                            as_min_time: 07:00
-                            as_max_time: 21:00
+                            as_min_time: '07:00'
+                            as_max_time: '21:00'
                             as_negate_time: True
                             # - der Wochentag zwischen Montag und Freitag liegt
                             as_min_weekday: 0
@@ -574,8 +574,8 @@ Der zweite Raffstore ist ein komplexeres Beispiel. Hier werden nicht nur die Vor
                         enter_schlafenszeit_wochenende:
                             # Einstieg in "Nacht": Wenn 
                             # - es zwischen 21:00 und 08:30 Uhr ist
-                            as_min_time: 08:30
-                            as_max_time: 21:00
+                            as_min_time: '08:30'
+                            as_max_time: '21:00'
                             as_negate_time: True
                             # - der Wochentag Samstag oder Sonntag ist
                             as_value_weekday: 5 | 6
